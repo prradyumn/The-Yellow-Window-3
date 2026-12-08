@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c1a10">
+<title>The Yellow Window</title>
+<style>
+/* VOICE: a tender classroom picture book, told like a short film on a phone
+   IDEA: the carousel's cream pages, one per screen, turned by a tap
+   PICTURE: the original illustrations, plus crayon drawings that draw themselves
+   COLOUR and TYPE: paper #FFF5E2, ink #302921, frame #514336, teacher red #a13a35, slate #194d4b; Caveat + Patrick Hand
+   LAYOUT: full-screen portrait page, art on top, handwriting under it, a quiet tap hint at the bottom */
+@font-face{font-family:Caveat;font-weight:400;src:url(fonts/caveat-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Caveat;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Patrick Hand";src:url(fonts/patrick-hand-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--paper:#fff5e2;--ink:#302921;--line:#514336;--red:#a13a35;--pen:#c62828;--teal:#194d4b;--desk:#24150c;--u:.4px}
+*{box-sizing:border-box;min-width:0;-webkit-user-select:none;user-select:none}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:radial-gradient(110% 80% at 50% 40%,#6d3d22,#3a2113 55%,var(--desk));color:var(--ink);font:17px/1.3 Caveat,"Comic Sans MS",cursive;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #ffcf3a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{position:fixed;left:50%;top:0;transform:translateX(-50%);overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.6);background:var(--paper)}
+#book{position:absolute;inset:0}
+.sc{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;padding:calc(150*var(--u) + env(safe-area-inset-top)) calc(46*var(--u)) calc(40*var(--u) + env(safe-area-inset-bottom));visibility:hidden;overflow:hidden;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
+.sc.on{visibility:visible}
+.sc::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:30;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.shade{position:absolute;inset:0;pointer-events:none;z-index:40;opacity:0;background:linear-gradient(90deg,rgba(20,10,0,.6),rgba(20,10,0,.25))}
+.curl{position:absolute;inset:0;pointer-events:none;z-index:41;opacity:0;background:linear-gradient(90deg,transparent 55%,rgba(255,255,255,.35) 80%,rgba(0,0,0,.25) 100%)}
+.tag{position:absolute;right:calc(46*var(--u));top:calc(62*var(--u) + env(safe-area-inset-top));font-weight:700;font-size:calc(38*var(--u));color:var(--teal);z-index:5}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(34*var(--u));position:relative}
+.fr{position:relative;width:100%;aspect-ratio:1;flex:none;overflow:hidden;background:#e9dcc3}
+.fr::after{content:"";position:absolute;inset:0;border:calc(3*var(--u)) solid var(--line);pointer-events:none;z-index:9}
+.fr>img.art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;will-change:transform}
+.txt{padding:0 calc(16*var(--u));min-height:calc(var(--mh,0)*var(--ts,1)*var(--u))}
+.ln{display:block;width:fit-content;max-width:100%;margin:0;font-size:calc(var(--s,64)*var(--ts,1)*var(--u));line-height:1.2;color:var(--ink)}
+.ln.b{font-weight:700}.ln.r{color:var(--red)}
+.w{-webkit-mask-image:linear-gradient(90deg,#000 var(--r,120%),transparent calc(var(--r,120%) + 8%));mask-image:linear-gradient(90deg,#000 var(--r,120%),transparent calc(var(--r,120%) + 8%))}
+.act{flex:none;height:calc(150*var(--u));display:flex;align-items:center;justify-content:center;gap:calc(36*var(--u));position:relative;z-index:20}
+.hint{display:inline-flex;align-items:center;gap:.4em;padding:calc(16*var(--u)) calc(44*var(--u)) calc(16*var(--u)) calc(30*var(--u));border-radius:999px;background:var(--red);color:var(--paper);font-weight:700;font-size:calc(50*var(--ts,1)*var(--u));box-shadow:0 calc(10*var(--u)) calc(26*var(--u)) rgba(161,58,53,.38);opacity:0;transform:translateY(calc(24*var(--u)));transition:opacity .45s,transform .45s;pointer-events:none;white-space:nowrap}
+.hint .fgr{width:1.15em;height:1.15em;flex:none;transform-origin:50% 90%;animation:fingertap 1.3s ease-in-out infinite}
+@keyframes fingertap{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-12%) scale(1.04)}60%{transform:translateY(8%) scale(.92)}}
+@keyframes breathe{0%,100%{box-shadow:0 calc(10*var(--u)) calc(26*var(--u)) rgba(161,58,53,.38),0 0 0 0 rgba(161,58,53,.45)}50%{box-shadow:0 calc(10*var(--u)) calc(26*var(--u)) rgba(161,58,53,.38),0 0 0 calc(22*var(--u)) rgba(161,58,53,0)}}
+.sc.ready .hint{opacity:1;transform:none;animation:breathe 2s ease-in-out infinite}
+.ptr{position:absolute;left:var(--x,50%);top:var(--y,50%);width:calc(170*var(--u));height:calc(170*var(--u));margin:calc(-14*var(--u)) 0 0 calc(-52*var(--u));z-index:15;opacity:0;pointer-events:none;transition:opacity .4s}
+.ptr::before{content:"";position:absolute;left:calc(38*var(--u));top:calc(-6*var(--u));width:calc(40*var(--u));height:calc(40*var(--u));border-radius:50%;border:calc(5*var(--u)) solid #fff;box-shadow:0 0 calc(10*var(--u)) rgba(0,0,0,.5);animation:ripple 1.3s ease-out infinite}
+.ptr svg{width:100%;height:100%;filter:drop-shadow(0 calc(6*var(--u)) calc(10*var(--u)) rgba(0,0,0,.5));animation:press 1.3s ease-in-out infinite;transform-origin:30% 10%}
+@keyframes ripple{0%,40%{transform:scale(.3);opacity:0}55%{opacity:1}100%{transform:scale(2.4);opacity:0}}
+@keyframes press{0%,100%{transform:translate(calc(26*var(--u)),calc(30*var(--u))) rotate(-8deg)}45%{transform:translate(0,0) rotate(0)}55%{transform:translate(0,calc(4*var(--u))) scale(.94)}}
+.sc.ready.await .ptr{opacity:1}
+.navz{position:absolute;top:50%;z-index:58;width:max(40px,calc(96*var(--u)));height:max(40px,calc(96*var(--u)));margin-top:max(-20px,calc(-48*var(--u)));border-radius:50%;display:grid;place-items:center;background:rgba(48,41,33,.55);color:#fff5e2;font:700 max(24px,calc(64*var(--u)))/1 Caveat,cursive;opacity:0;transition:opacity .4s;pointer-events:none;padding-bottom:.08em}
+#nzR{right:calc(14*var(--u))}#nzL{left:calc(14*var(--u));background:rgba(48,41,33,.25)}
+#app.rdy #nzR{opacity:.9;animation:nudge 1.6s ease-in-out infinite}#app.rdy.back #nzL{opacity:.55}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(calc(10*var(--u)))}}
+#coach{position:absolute;inset:0;z-index:70;display:flex;pointer-events:none;opacity:0;transition:opacity .5s}
+#coach.on{opacity:1}
+#coach div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(20*var(--u));color:#fff5e2;font-weight:700;font-size:calc(54*var(--u));text-align:center;line-height:1.1}
+#coach .l{width:22%;background:rgba(20,10,0,.62);border-right:calc(4*var(--u)) dashed rgba(255,245,226,.6)}
+#coach .r{flex:1;background:rgba(161,58,53,.55)}
+#coach svg{width:calc(150*var(--u));height:calc(150*var(--u));animation:fingertap 1.3s ease-in-out infinite}
+.mk{animation:mkp 1.8s ease-in-out infinite}
+.mk:nth-child(2){animation-delay:.25s}
+@keyframes mkp{0%,100%{box-shadow:0 0 0 0 rgba(161,58,53,.45)}50%{box-shadow:0 0 0 calc(24*var(--u)) rgba(161,58,53,0)}}
+.hint .cue{color:inherit}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:calc(10*var(--u)) calc(40*var(--u));font-weight:700;font-size:max(18px,calc(50*var(--u)));color:var(--red);background:var(--paper);border:max(2px,calc(5*var(--u))) solid var(--red);border-radius:46% 54% 40% 60%/62% 44% 56% 38%;white-space:nowrap}
+.chip.ink{color:var(--ink);border-color:var(--ink)}
+.bars{position:absolute;left:calc(46*var(--u));right:calc(46*var(--u));top:calc(26*var(--u) + env(safe-area-inset-top));display:flex;gap:calc(8*var(--u));z-index:60;pointer-events:none}
+.bars i{flex:1;height:max(3px,calc(7*var(--u)));border-radius:9px;background:rgba(48,41,33,.16);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:var(--red);transition:width .5s}
+.bars.dark i{background:rgba(255,245,226,.25)}
+#snd{position:absolute;left:calc(30*var(--u));top:calc(46*var(--u) + env(safe-area-inset-top));z-index:61;width:44px;height:44px;border:0;background:none;color:var(--ink);display:grid;place-items:center;opacity:.65}
+#snd svg{width:22px;height:22px}
+#snd.dark{color:var(--paper)}
+.mark{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;overflow:visible}
+.mark path{fill:none;stroke:var(--pen);stroke-linecap:round;stroke-linejoin:round;stroke-width:calc(28*var(--u));vector-effect:non-scaling-stroke;filter:url(#crayonS)}
+#start{position:absolute;inset:0;z-index:100;background:#120a05;color:#f6e7c8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(40*var(--u));text-align:center;border:0;width:100%;padding:0 calc(60*var(--u))}
+#start h1{margin:0;font-size:calc(120*var(--u));line-height:1;font-weight:700}
+#start h1 span{display:inline-block;width:.55em;height:.55em;margin-left:.15em;vertical-align:.02em;border:calc(6*var(--u)) solid #f6e7c8;background:linear-gradient(#f6e7c8,#f6e7c8) center/calc(6*var(--u)) 100% no-repeat,linear-gradient(#f6e7c8,#f6e7c8) center/100% calc(6*var(--u)) no-repeat,#ffd23f;box-shadow:0 0 calc(60*var(--u)) rgba(255,210,63,.7)}
+#start p{margin:0;font-size:calc(46*var(--u));opacity:.7}
+#start .go{margin-top:calc(60*var(--u));width:calc(200*var(--u));height:calc(200*var(--u));border-radius:50%;border:calc(5*var(--u)) solid #f6e7c8;display:grid;place-items:center;font-weight:700;font-size:calc(44*var(--u));animation:tapw 1.8s infinite}
+@keyframes tapw{0%{box-shadow:0 0 0 0 rgba(246,231,200,.45)}70%{box-shadow:0 0 0 calc(50*var(--u)) rgba(246,231,200,0)}100%{box-shadow:0 0 0 0 rgba(246,231,200,0)}}
+</style>
+
+<div id="app">
+<div class="bars" id="bars"></div>
+<button id="snd" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div class="navz" id="nzL" aria-hidden="true">‹</div><div class="navz" id="nzR" aria-hidden="true">›</div>
+<div id="coach" aria-hidden="true"><div class="l">‹<br>back</div><div class="r"><svg viewBox="0 0 24 24" class="hand"></svg>Tap anywhere<br>to turn the page</div></div>
+<div id="book">
+
+<!-- 1 · cold open -->
+<section class="sc" data-id="cold">
+  <div class="tag">Class 3 · 2017</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p2.webp" alt="The teacher leans over Mira's desk with a red pen, pointing at her drawing of a tall building"></div>
+    <div class="txt"><p class="ln b w" style="--s:78">“Mira, this is not a house.”</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div>
+</section>
+
+<!-- 2 · you mark it -->
+<style>
+.mk{width:max(60px,calc(150*var(--u)));height:max(60px,calc(150*var(--u)));border-radius:50%;border:max(3px,calc(6*var(--u))) solid var(--red);background:var(--paper);color:var(--red);font-size:max(30px,calc(84*var(--u)));font-weight:700;display:grid;place-items:center;transition:transform .2s,background .2s}
+.mk:active{transform:scale(.92)}
+.mk[aria-pressed=true]{background:var(--red);color:var(--paper)}
+.sc.marked .mk{display:none}
+</style>
+<section class="sc" data-id="mark">
+  <div class="tag">Class 3 · 2017</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p5.webp" alt="Mira's crayon drawing of a five-storey apartment building with one yellow window, a gate and a watchman"><svg class="mark" id="mark5" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+    <div class="txt" style="--mh:160"><p class="ln b r w" id="m1" style="--s:66">You’re the teacher now.</p><p class="ln w" id="m2" style="--s:58">The task was “Draw a house.” Mark it.</p></div>
+  </div>
+  <div class="act"><button class="mk" data-mark="tick" aria-label="Mark it right" aria-pressed="false">✓</button><button class="mk" data-mark="cross" aria-label="Mark it wrong" aria-pressed="false">✗</button><span class="hint" style="position:absolute"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div>
+</section>
+
+<!-- 3 · twenty minutes earlier -->
+<style>
+.sc.slate{background:#1c3a32;box-shadow:inset 0 0 0 calc(30*var(--u)) #7b4f2c,inset 0 0 calc(220*var(--u)) rgba(0,0,0,.6);justify-content:center;align-items:center;text-align:center}
+.sc.slate::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .3' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.chalkt{font-family:"Patrick Hand";color:#f3ecd2;margin:0;line-height:1.05;text-shadow:0 0 calc(3*var(--u)) rgba(243,236,210,.4)}
+#back20{font-size:calc(96*var(--u))}
+#clock{font-size:calc(250*var(--u));margin-top:calc(40*var(--u));letter-spacing:.02em}
+</style>
+<section class="sc slate" data-id="slate" data-dark="1" data-fade="1">
+  <p class="chalkt w" id="back20">Twenty minutes earlier.</p>
+  <p class="chalkt" id="clock">00:00</p>
+  <div class="curl"></div><div class="shade"></div>
+</section>
+
+<!-- 4 · title -->
+<style>
+.sc.cover{padding:0;justify-content:center;background:#1f3d36}
+.cover .bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(28px) brightness(.75) saturate(1.1)}
+.cover .fg{position:relative;width:100%;aspect-ratio:1080/1350;object-fit:cover;display:block;z-index:2;box-shadow:0 calc(20*var(--u)) calc(60*var(--u)) rgba(0,0,0,.45)}
+.cover .act{position:absolute;left:0;right:0;bottom:calc(40*var(--u) + env(safe-area-inset-bottom))}
+.cover .hint{color:#fff5e2}
+</style>
+<section class="sc cover" data-id="title" data-dark="1" data-fade="1">
+  <img class="bg" src="art/p1.webp" alt="">
+  <img class="fg kb" src="art/p1.webp" alt="Draw a House: a girl looks at her crayons in front of a chalkboard">
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div>
+</section>
+
+<!-- 5 · art period -->
+<style>
+.chalk{position:absolute;left:37.04%;top:8.1%;width:58%;height:19.64%;z-index:7;mix-blend-mode:screen}
+.chalk img{position:absolute;inset:0;width:100%;height:100%}
+.chalk .l1{clip-path:inset(0 0 46% 0)}.chalk .l2{clip-path:inset(54% 0 0 0)}
+</style>
+<section class="sc" data-id="class">
+  <div class="tag">Class 3 · 2017</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p3.webp" alt="The teacher faces the blackboard while the class opens their crayon boxes"><div class="chalk" aria-label="Draw a house. 20 minutes."><img class="l1 w cw" src="art/p3chalk.webp" alt=""><img class="l2 w cw" src="art/p3chalk.webp" alt=""></div></div>
+    <div class="txt"><p class="ln b w" style="--s:74">Art period.</p><p class="ln w" style="--s:64">The easiest task of the week.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div>
+</section>
+
+<!-- shared: crayon grid -->
+<style>
+.gv{position:relative;width:100%;aspect-ratio:988/1180;flex:none;overflow:hidden;perspective:1500px;background:#a9632f}
+.gv::before{content:"";position:absolute;inset:0;z-index:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .1 0 0 0 0 .03 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(40,12,0,.55))}
+.gv::after{content:"";position:absolute;inset:0;border:calc(14*var(--u)) solid #7b4f2c;box-shadow:inset 0 0 calc(30*var(--u)) rgba(0,0,0,.5);pointer-events:none;z-index:9}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;z-index:1}
+.board{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:min-content;gap:calc(16*var(--u));padding:calc(28*var(--u)) calc(26*var(--u));align-content:center;transform-origin:0 0;will-change:transform}
+.card{position:relative;aspect-ratio:1;background:#fffaf0;transform:rotate(var(--r));box-shadow:0 calc(5*var(--u)) calc(9*var(--u)) rgba(30,10,0,.5)}
+.card canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card::before{content:"";position:absolute;left:50%;top:calc(-6*var(--u));width:calc(16*var(--u));height:calc(16*var(--u));border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 30%,#fffa 0 20%,var(--pin) 24%);box-shadow:0 calc(2*var(--u)) calc(3*var(--u)) rgba(0,0,0,.5);z-index:3}
+.card .st{position:absolute;right:4%;bottom:5%;padding:0 .25em;font-weight:700;font-size:calc(30*var(--u));line-height:1.1;color:var(--pen);border:calc(3*var(--u)) solid var(--pen);border-radius:50%;transform:rotate(-14deg) scale(0);opacity:0;z-index:4;background:rgba(255,250,240,.6);white-space:nowrap}
+.card .lt{position:absolute;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,60,.85),rgba(255,214,60,0) 68%);opacity:0;z-index:2;pointer-events:none}
+.card.blank{background:#fffaf0}
+.bookp{position:absolute;left:50%;top:50%;width:70%;z-index:8;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+.bookp img{width:100%;display:block;box-shadow:0 calc(20*var(--u)) calc(50*var(--u)) rgba(0,0,0,.55);border-radius:calc(6*var(--u))}
+.bookp span{display:block;margin:calc(-30*var(--u)) auto 0;width:fit-content;position:relative;background:var(--paper);padding:calc(4*var(--u)) calc(26*var(--u));font-weight:700;font-size:calc(48*var(--u));transform:rotate(2deg);box-shadow:0 calc(6*var(--u)) calc(14*var(--u)) rgba(0,0,0,.35)}
+.intro{position:absolute;inset:0;z-index:7;overflow:hidden}
+.intro img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:44% 52%}
+.timer{display:inline-flex;align-items:center;justify-content:center;min-width:calc(300*var(--u));height:calc(120*var(--u));padding:0 calc(26*var(--u));background:#1d4a3f;border:calc(9*var(--u)) solid #8a5a32;border-radius:calc(10*var(--u));font-family:"Patrick Hand";color:#f3ecd2;font-size:calc(80*var(--u));transform:rotate(-1.5deg);box-shadow:0 calc(6*var(--u)) calc(14*var(--u)) rgba(0,0,0,.3);opacity:0;position:absolute}
+</style>
+
+<!-- 6 · twenty-nine drawings draw themselves -->
+<section class="sc" data-id="grid">
+  <div class="tag">Class 3 · 2017</div>
+  <div class="body">
+    <div class="gv" id="gv1"><div class="tilt"><div class="board"></div></div><div class="intro"><img class="kb" src="art/p4.webp" alt="Children drawing the same house from their textbook"></div><div class="ptr" style="--x:50%;--y:52%"></div><div class="bookp"><img src="art/book.webp" alt="Page 12 of the Class 1 book: a house with a red roof, chimney, sun and mountains"><span>Class 1 book · page 12</span></div></div>
+    <div class="txt" style="--mh:236"><p class="ln b w" id="g1a" style="--s:70">Twenty minutes. Thirty children.</p><p class="ln w" id="g1b" style="--s:60"></p><p class="ln w" id="g1c" style="--s:60"></p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i><span class="cue" id="g1cue">Tap to start the clock</span></span><div class="timer" id="t1">20:00</div></div>
+  <div class="curl"></div><div class="shade"></div>
+</section>
+
+<!-- 7 · that is my house -->
+<style>
+.poster{position:absolute;z-index:7;font-weight:700;color:var(--red);line-height:1.1}
+.ring{position:absolute;left:69.5%;top:77.5%;width:max(54px,calc(130*var(--u)));height:max(54px,calc(130*var(--u)));transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;background:radial-gradient(circle,rgba(255,220,60,.6),rgba(255,220,60,0) 70%);z-index:12}
+.ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #ffd43b;animation:pulse 1.8s ease-out infinite}
+.ring::after{animation-delay:.9s}
+@keyframes pulse{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+.journey{position:absolute;inset:0;z-index:50;display:none;flex-direction:column;padding:inherit;background:var(--paper)}
+.journey.on{display:flex}
+.journey .fr{overflow:visible;background:none}
+.journey .fr::after{display:none}
+.journey .zoom{position:absolute;inset:0;width:100%;height:100%;transform-origin:56% 25%;z-index:1}
+.journey .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#fff3b0,#ffd23f 55%,#f0a91a);opacity:0;z-index:2;pointer-events:none}
+.journey .room{position:absolute;inset:0;opacity:0;z-index:3;box-shadow:0 0 0 calc(3*var(--u)) var(--line)}
+.journey .room svg{width:100%;height:100%;display:block;background:#fffaf0}
+.journey .txt,.journey .act{position:relative;z-index:3}
+</style>
+<section class="sc" data-id="mira">
+  <div class="tag">Class 3 · 2017</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p6.webp" alt="Mira holds up her drawing of the apartment building and smiles; her first drawing is pinned behind her with the note Draw a HOUSE. Try again.">
+      <div class="poster w" style="left:7.7%;top:7.6%;font-size:calc(41*var(--u))">Draw a HOUSE.</div>
+      <div class="poster w" style="left:9%;top:12.2%;font-size:calc(36*var(--u));font-weight:400">Try again.</div>
+      <button class="ring" id="ring" aria-label="Look through the yellow window"></button><div class="ptr" style="--x:71%;--y:80%"></div>
+    </div>
+    <div class="txt"><p class="ln w" style="--s:66">“But Ma’am… that is my house.</p><p class="ln w" style="--s:62">We’re the yellow window. Fourth floor.”</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i><span class="cue">Tap the yellow window</span></span></div>
+  <div class="journey" id="journey">
+    <div class="body">
+      <div class="fr"><img class="zoom" src="art/p5.webp" alt=""><div class="room">
+        <svg viewBox="0 0 1000 1000" aria-label="A crayon drawing of a warm flat: a dinner table, a lamp, a calendar from 2017, and night-time buildings outside the window">
+          <defs>
+            <pattern id="hY" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="7" x2="14" y2="7" stroke="#ffcf3f" stroke-width="9"/></pattern>
+            <pattern id="hO" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="6" x2="12" y2="6" stroke="#d9874a" stroke-width="7"/></pattern>
+            <pattern id="hN" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="5" x2="10" y2="5" stroke="#2a3f86" stroke-width="8"/></pattern>
+            <pattern id="hB" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="5" x2="10" y2="5" stroke="#8b5a35" stroke-width="7"/></pattern>
+            <pattern id="hG" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="5" x2="10" y2="5" stroke="#4caf50" stroke-width="6"/></pattern>
+            <radialGradient id="lampglow"><stop offset="0" stop-color="#fff6c2" stop-opacity=".95"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g filter="url(#crayon)" stroke="#3b3330" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="20" y="20" width="960" height="720" fill="url(#hY)" stroke="none"/>
+            <rect x="20" y="740" width="960" height="240" fill="url(#hO)" stroke="none"/>
+            <line x1="20" y1="740" x2="980" y2="740"/>
+            <circle cx="560" cy="330" r="260" fill="url(#lampglow)" stroke="none"/>
+            <rect x="70" y="140" width="330" height="300" fill="url(#hN)"/>
+            <g stroke-width="4"><rect x="100" y="250" width="70" height="190" fill="#9aa0b5"/><rect x="190" y="200" width="80" height="240" fill="#b7a1c9"/><rect x="290" y="270" width="80" height="170" fill="#c9a1a8"/></g>
+            <g fill="#ffd23f" stroke="none"><rect x="112" y="275" width="16" height="16"/><rect x="140" y="320" width="16" height="16"/><rect x="205" y="225" width="18" height="16"/><rect x="240" y="300" width="18" height="16"/><rect x="205" y="360" width="18" height="16"/><rect x="305" y="300" width="18" height="16"/><rect x="340" y="350" width="18" height="16"/></g>
+            <circle cx="340" cy="190" r="22" fill="#fff6c2" stroke-width="4"/>
+            <line x1="235" y1="140" x2="235" y2="440"/><line x1="70" y1="290" x2="400" y2="290"/>
+            <rect x="70" y="140" width="330" height="300" fill="none" stroke-width="10"/>
+            <line x1="560" y1="20" x2="560" y2="120"/>
+            <path d="M500 190 L620 190 L585 120 L535 120 Z" fill="#e8553d"/>
+            <circle cx="560" cy="205" r="16" fill="#fff6c2"/>
+            <rect x="745" y="150" width="170" height="200" fill="#fffaf0"/>
+            <rect x="745" y="150" width="170" height="55" fill="#e8553d"/>
+            <g stroke-width="3"><line x1="745" y1="250" x2="915" y2="250"/><line x1="745" y1="300" x2="915" y2="300"/><line x1="802" y1="205" x2="802" y2="350"/><line x1="858" y1="205" x2="858" y2="350"/></g>
+            <rect x="520" y="290" width="120" height="150" fill="#fffaf0"/>
+            <rect x="545" y="320" width="70" height="105" fill="#b9b9b9" stroke-width="4"/>
+            <g fill="#333" stroke="none"><rect x="553" y="330" width="12" height="10"/><rect x="595" y="330" width="12" height="10"/><rect x="553" y="355" width="12" height="10"/><rect x="595" y="355" width="12" height="10"/><rect x="553" y="380" width="12" height="10"/><rect x="595" y="380" width="12" height="10"/></g>
+            <rect x="574" y="330" width="14" height="12" fill="#ffd23f" stroke="none"/>
+            <path d="M400 640 L900 640 L940 700 L360 700 Z" fill="url(#hB)"/>
+            <line x1="400" y1="700" x2="400" y2="900"/><line x1="900" y1="700" x2="900" y2="900"/>
+            <g fill="#fffaf0"><ellipse cx="470" cy="668" rx="42" ry="14"/><ellipse cx="590" cy="668" rx="42" ry="14"/><ellipse cx="710" cy="668" rx="42" ry="14"/><ellipse cx="830" cy="668" rx="42" ry="14"/></g>
+            <path d="M630 600 Q650 560 670 600 Z M620 600 L680 600 L672 640 L628 640 Z" fill="#c0c0c0"/>
+            <path d="M640 585 q-10 -25 5 -45 M660 585 q10 -25 -5 -48" fill="none" stroke-width="4" stroke="#888"/>
+            <rect x="110" y="790" width="140" height="160" rx="22" fill="#3d6fd8"/>
+            <path d="M140 790 q40 -60 80 0" fill="none"/>
+            <rect x="140" y="850" width="80" height="50" fill="#ffcf3f" stroke-width="4"/>
+            <path d="M60 940 q30 -110 0 -170 q60 40 20 170 Z" fill="url(#hG)"/>
+          </g>
+          <text x="830" y="192" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="44" fill="#fffaf0">2017</text>
+          <text x="580" y="472" text-anchor="middle" font-family="Caveat" font-size="30" fill="#3b3330">my house</text>
+        </svg></div></div>
+      <div class="txt"><p class="ln b w jl" style="--s:66">Fourth floor. The yellow window.</p><p class="ln w jl" style="--s:58">Dinner, homework, a calendar from 2017.</p></div>
+    </div>
+    <div class="act"><span class="hint" style="opacity:.75"><i></i>Tap to go back to class</span></div>
+    <div class="glow"></div>
+  </div>
+  <div class="curl"></div><div class="shade"></div>
+</section>
+
+<!-- 8 · look outside -->
+<style>
+.cityband{position:absolute;left:0;top:0;width:100%;height:30.18%;overflow:hidden;z-index:5;touch-action:none}
+.cityband img{position:absolute;top:0;left:-12%;width:124%;height:100%;object-fit:cover;will-change:transform}
+.same{position:absolute;top:73%;transform:translateX(-50%) rotate(-6deg);font-weight:700;color:var(--pen);font-size:calc(56*var(--u));z-index:7;opacity:0;text-shadow:0 0 6px #fff,0 0 2px #fff}
+</style>
+<section class="sc" data-id="look">
+  <div class="tag">Class 3 · 2017</div>
+  <div class="body">
+    <div class="fr"><img class="art" src="art/p7.webp" alt="Outside the classroom window stand pink apartment blocks; the teacher turns, thinking; on the wall, four identical drawings of the textbook house">
+      <div class="cityband" id="city" data-nogo><img src="art/p7city.webp" alt=""></div><div class="ptr" style="--x:50%;--y:16%"></div>
+      <div class="same" style="left:16.8%">same</div><div class="same" style="left:41.2%">same</div><div class="same" style="left:65.2%">same</div><div class="same" style="left:88%">same</div>
+    </div>
+    <div class="txt" style="--mh:160"><p class="ln b w" id="l1" style="--s:66"></p><p class="ln w" id="l2" style="--s:60"></p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i><span class="cue" id="lcue">Tap to look outside</span></span></div>
+  <div class="curl"></div><div class="shade"></div>
+</section>
+
+<!-- 9 · the pen -->
+<style>
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:8;pointer-events:none}
+#click{position:absolute;right:8%;top:10%;font-weight:700;color:#fff5e2;font-size:calc(120*var(--u));transform:rotate(-8deg);opacity:0;z-index:9;text-shadow:0 calc(4*var(--u)) calc(14*var(--u)) rgba(0,0,0,.45)}
+</style>
+<section class="sc" data-id="cap">
+  <div class="tag">Class 3 · 2017</div>
+  <div class="body">
+    <div class="fr"><img class="art" src="art/p8.webp" alt="Close-up of the teacher's hands putting the cap back on her red pen"><div class="flash"></div><div id="click">click.</div><div class="ptr" style="--x:52%;--y:66%"></div></div>
+    <div class="txt" style="--mh:160"><p class="ln b w" id="c1" style="--s:66"></p><p class="ln w" id="c2" style="--s:60"></p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i><span class="cue" id="ccue">Tap to cap the pen</span></span></div>
+  <div class="curl"></div><div class="shade"></div>
+</section>
+
+<!-- 10 · who got it wrong -->
+<style>
+#mark9{position:absolute;left:55%;top:20%;width:38%;height:52%;z-index:8;pointer-events:none;overflow:visible}
+.sticky{position:absolute;right:2%;top:3%;background:#fff7c2;color:var(--ink);padding:calc(10*var(--u)) calc(20*var(--u));font-size:calc(38*var(--u));line-height:1.15;transform:rotate(3deg) scale(.6);box-shadow:0 calc(8*var(--u)) calc(16*var(--u)) rgba(0,0,0,.35);opacity:0;z-index:9;white-space:nowrap}
+.sticky b{color:var(--pen)}
+</style>
+<section class="sc" data-id="who">
+  <div class="tag">Class 3 · 2017</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p9.webp" alt="Two drawings side by side: the textbook house with a red roof, and Mira's apartment building with its yellow window"><svg class="mark" id="mark9" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="sticky" id="sticky"></div></div>
+    <div class="txt"><p class="ln w" style="--s:62">Twenty-nine children drew a house</p><p class="ln w" style="--s:62">none of them live in. One drew her own.</p><p class="ln b r w" style="--s:96">Who got it wrong?</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div>
+</section>
+
+<!-- 11 · thirty homes -->
+<section class="sc" data-id="homes">
+  <div class="tag">Class 3 · today</div>
+  <div class="body">
+    <div class="gv" id="gv2"><div class="tilt"><div class="board"></div></div><div class="ptr" style="--x:50%;--y:50%"></div></div>
+    <div class="txt" style="--mh:236"><p class="ln b w" id="h1" style="--s:68">Same class. New task:</p><p class="ln w" id="h2" style="--s:62">“Draw the house you live in.”</p><p class="ln w" id="h3" style="--s:62"></p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i><span class="cue" id="hcue">Tap to let them draw</span></span></div>
+  <div class="curl"></div><div class="shade"></div>
+</section>
+
+<!-- 12 · end -->
+<style>
+.sc.end{justify-content:center;align-items:center;text-align:center;gap:calc(30*var(--u))}
+.end h2{margin:0;font-size:calc(124*var(--u));line-height:1;font-weight:700}
+.end h2 span{display:inline-block;width:.55em;height:.55em;margin-left:.12em;vertical-align:.02em;border:calc(6*var(--u)) solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/calc(6*var(--u)) 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% calc(6*var(--u)) no-repeat,#ffd23f;box-shadow:0 0 calc(60*var(--u)) rgba(255,200,40,.8)}
+.end p{margin:0;font-size:calc(52*var(--u));max-width:calc(820*var(--u))}
+.end .row{display:flex;gap:calc(30*var(--u));margin-top:calc(50*var(--u));flex-wrap:wrap;justify-content:center}
+.end small{position:absolute;bottom:calc(60*var(--u) + env(safe-area-inset-bottom));font-size:calc(38*var(--u));opacity:.55}
+</style>
+<section class="sc end" data-id="end">
+  <h2>The Yellow Window<span aria-hidden="true"></span></h2>
+  <p>Next time a drawing looks wrong, look out of the window first.</p>
+  <div class="row"><button class="chip" id="again">Watch again</button><button class="chip ink" id="copy">Copy link</button></div>
+  <small>Class 3 · 2017</small>
+  <div class="curl"></div><div class="shade"></div>
+</section>
+
+</div>
+<button id="start" aria-label="Begin the story"><h1>The Yellow Window<span aria-hidden="true"></span></h1><p id="ld">Opening… 0%</p><div class="go">tap</div><p style="font-size:calc(36*var(--u))">Sound on · tap to turn the page</p></button>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" seed="9" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.75" result="ga"/>
+    <feComposite in="d" in2="ga" operator="in"/>
+  </filter>
+  <filter id="crayonS" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="2" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="3.5" seed="7" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.8" result="ga"/>
+    <feComposite in="d" in2="ga" operator="in"/>
+  </filter>
+</svg>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/sketch.js"></script>
+<script src="lib/app.js"></script>
+</body>
+</html>
