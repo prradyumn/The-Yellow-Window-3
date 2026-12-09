@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c1a10">
+<title>The Question With No Pizza</title><link rel="preload" href="art/p1.webp" as="image">
+<link rel="stylesheet" href="../_lib/book.css">
+<style>
+/* VOICE: a quiet maths-class story, told like a short film on a phone
+   IDEA: the carousel's cream pages, one per screen; the chalk writes itself, you cut the pizza, you answer as Ms. Rao
+   PICTURE: the original illustrations; chalk, ink and pencil drawn live on top */
+.fr{container-type:inline-size}
+.fr>*:not(img):not(.glc){z-index:3}
+.chk{position:absolute;font-family:"Patrick Hand",cursive;color:var(--chalk);white-space:nowrap;line-height:1;text-shadow:0 0 .05em rgba(243,236,210,.55);filter:url(#chalkF);transform:translate(-50%,-50%)}
+.chk.l{transform:translateY(-50%)}
+.patch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* pizza cut */
+.half{position:absolute;left:30.8%;top:16.6%;width:21.2%;aspect-ratio:1;border-radius:50%;background:url(art/p3.webp) -30.8cqw -16.6cqw/100cqw 100cqw no-repeat;opacity:0;pointer-events:none}
+.half.a{clip-path:inset(0 50% 0 0)}.half.b{clip-path:inset(0 0 0 50%)}
+.cut{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cut path{fill:none;stroke:var(--chalk);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;filter:url(#chalkF);vector-effect:non-scaling-stroke}
+.cut path{stroke-width:calc(9*var(--u))}
+.zone{position:absolute;inset:0;z-index:6!important;touch-action:none;cursor:crosshair}
+/* flip and multiply */
+.eq{position:absolute;left:50%;top:59.6%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.28em;font-family:"Patrick Hand",cursive;color:var(--chalk);font-size:7.6cqw;line-height:1;filter:url(#chalkF);white-space:nowrap}
+.eq .op{position:relative;display:inline-block;width:.6em;height:1.2em;text-align:center}
+.eq .op i{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-style:normal}
+.frac{position:relative;display:inline-block;width:.62em;height:1.5em;perspective:300px}
+.frac .f{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.62em;line-height:1.02;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.frac .f b{display:block;width:1em;height:.07em;background:var(--chalk);margin:.06em 0;font-weight:400}
+.frac .bk{transform:rotateX(180deg)}
+.frac .in{position:absolute;inset:0;transform-style:preserve-3d}
+/* thought cloud */
+.cloud{position:absolute;left:54.5%;top:-.5%;width:46%;height:34.5%;overflow:visible}
+.puffs i{position:absolute;z-index:3;border-radius:50%;background:#f3ead6;box-shadow:0 0 .6cqw rgba(120,90,60,.25)}
+.mark.pencil path{stroke:#3b3330;stroke-width:calc(6*var(--u));filter:url(#crayonS)}
+.taps{position:absolute;left:47%;top:86%;width:8%;height:8%;overflow:visible}
+.taps path{stroke:#fff;stroke-width:calc(5*var(--u));stroke-linecap:round;opacity:0}
+/* giggles */
+.gg{position:absolute;font-weight:700;font-size:4.6cqw;color:#fff5e2;text-shadow:0 0 .2em rgba(0,0,0,.45);opacity:0;transform:rotate(-12deg)}
+/* the past */
+.grain{position:absolute;inset:-10%;pointer-events:none;opacity:.22;mix-blend-mode:multiply;animation:grain .5s steps(3) infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 1.2 -.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
+.flick{position:absolute;inset:0;background:#fff3d6;opacity:0;pointer-events:none;mix-blend-mode:soft-light}
+.past{position:absolute;font-family:Caveat,cursive;color:#5a3a28;white-space:nowrap;transform:translate(-50%,-50%)}
+/* wall clocks (12:30 in the class, 12:00 half an hour before) */
+.wclk{position:absolute;aspect-ratio:1;overflow:visible;filter:drop-shadow(0 .5cqw .6cqw rgba(40,25,10,.35))}
+/* "30 minutes before" slate */
+.slate{position:absolute;inset:0;z-index:60;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(50*var(--u));opacity:0;pointer-events:none}
+.slate svg{width:calc(470*var(--u));aspect-ratio:1;overflow:visible;filter:drop-shadow(0 calc(14*var(--u)) calc(22*var(--u)) rgba(40,25,10,.3))}
+.slate p{margin:0;font-weight:700;font-size:calc(96*var(--u));color:var(--ink)}
+/* board writing (share / ten) */
+.chalkfx{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.chalkfx{filter:url(#chalkF)}
+.chalkfx path,.chalkfx circle,.chalkfx line{fill:none;stroke:var(--chalk);stroke-width:.55;stroke-linecap:round;stroke-linejoin:round}
+.chalkfx .dot{fill:var(--chalk);stroke:none}
+.chalkfx .wedge{cursor:pointer}
+.tz{position:absolute;border-radius:50%;z-index:7!important;cursor:pointer}
+/* thought bubbles */
+.thinks{display:flex;flex-direction:column;gap:calc(34*var(--u));padding-top:calc(16*var(--u))}
+.thb{position:relative;align-self:flex-start;margin:0;max-width:88%;padding:calc(16*var(--u)) calc(46*var(--u)) calc(18*var(--u));background:#fffdf6;border:calc(5*var(--u)) solid var(--ink);border-radius:calc(70*var(--u)) calc(80*var(--u)) calc(64*var(--u)) calc(76*var(--u));font-size:calc(54*var(--ts,1)*var(--u));line-height:1.12;box-shadow:calc(6*var(--u)) calc(7*var(--u)) 0 rgba(48,41,33,.14)}
+.thb.r{align-self:flex-end}
+.thb::before,.thb::after{content:"";position:absolute;border:calc(4*var(--u)) solid var(--ink);background:#fffdf6;border-radius:50%}
+.thb::before{width:calc(30*var(--u));height:calc(24*var(--u));left:calc(70*var(--u));top:calc(-34*var(--u))}
+.thb::after{width:calc(16*var(--u));height:calc(13*var(--u));left:calc(52*var(--u));top:calc(-56*var(--u))}
+.thb.r::before{left:auto;right:calc(70*var(--u))}.thb.r::after{left:auto;right:calc(52*var(--u))}
+/* green wooden board in the memory */
+.gboard{position:absolute;left:47%;top:60.5%;width:50%;height:27%;border-radius:.6cqw;background:url(art/p4.webp) 30% 30%/260% 260%;border:1.5cqw solid #8a5328;border-image:linear-gradient(135deg,#a8683a,#6e3e1c 40%,#9b5e33 60%,#5e3317) 1;box-shadow:0 1cqw 2cqw rgba(50,30,10,.45),inset 0 0 2cqw rgba(0,0,0,.35);filter:sepia(.18) saturate(.9)}
+.gboard .chk{font-size:4.4cqw}
+/* the marker in her hand */
+.mkr{position:absolute;left:32.2%;top:62.6%;width:11.5%;height:10.3%;overflow:visible;filter:drop-shadow(0 .3cqw .4cqw rgba(40,20,10,.35))}
+/* bell */
+.clock{position:absolute;left:38.3%;top:2.1%;width:21.2%;aspect-ratio:1;overflow:visible}
+.note{position:absolute;font-family:Caveat,cursive;font-weight:700;color:#5b3b2b;white-space:nowrap;transform:translate(-50%,-50%)}
+/* test */
+.fr .ink{position:absolute;font-family:Caveat,cursive;font-weight:700;color:#27345e;white-space:nowrap;transform:translate(-50%,-50%);padding-right:.2em}
+.tickbox{position:absolute;left:64%;top:20%;width:17%;height:19%}
+/* margin */
+.closing{position:absolute;inset:0;pointer-events:none;background:linear-gradient(140deg,rgba(14,18,46,.9) 0 34%,rgba(14,18,46,.55) 46%,rgba(14,18,46,0) 62%);opacity:0}
+.qglow{position:absolute;left:73%;top:62%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.55),rgba(255,236,170,0) 65%);opacity:0;mix-blend-mode:screen}
+.motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* the choice */
+.ask{margin:calc(18*var(--u)) 0 calc(14*var(--u))}
+.picks{opacity:1}
+.pick{opacity:0}
+.end h2 span{display:inline-block;width:.6em;height:.6em;margin-left:.12em;vertical-align:.02em;border-radius:50%;background:conic-gradient(#f2b632 0 180deg,transparent 0);border:calc(6*var(--u)) solid var(--ink)}
+#start .cvt{color:#f3ecd2;font-family:"Patrick Hand",cursive;font-weight:400;font-size:calc(66*var(--u));filter:url(#chalkF);top:8.5%}
+#start .cvt span{display:block;margin-bottom:calc(22*var(--u))}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="bars" id="bars"></div>
+<button id="snd" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div class="navz" id="nzL" aria-hidden="true">‹</div><div class="navz" id="nzR" aria-hidden="true">›</div>
+<div id="coach" aria-hidden="true"><div class="l">‹<br>back</div><div class="r"><svg viewBox="0 0 24 24"></svg>Tap anywhere<br>to turn the page</div></div>
+<div id="book">
+
+<!-- 1 · the question -->
+<section class="sc" data-id="ask" data-push="80 22">
+  <div class="tag">Class 7 · 2022 · 12:30 pm</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p2.webp" alt="In a sunny classroom, Mira raises her hand high while the others write"><i class="sun"></i><svg class="wclk" id="clk2" style="left:46.6%;top:1.4%;width:8.6%" viewBox="0 0 100 100" aria-label="The clock shows 12:30"></svg><svg class="ov" id="spark" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+    <div class="txt"><div class="bub l" data-who="Mira"><p class="ln w" style="--s:66">“Ma’am… what is 1 divided by half?”</p></div></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 2 · dividing means sharing: you cut the pizza -->
+<section class="sc" data-id="share" data-cont data-tr="rewind" data-push="58 48">
+  <div class="tag">Class 7 · 2022 · 12:00 pm</div>
+  <div class="body">
+    <div class="fr" id="shareFr"><img class="art" src="art/p3.webp" alt="Ms. Rao at the blackboard, pointing at a chalk pizza split in two and two stick-figure friends">
+      <div class="half a"></div><div class="half b"></div>
+      <svg class="wclk" id="clk3" style="left:87%;top:.6%;width:9%" viewBox="0 0 100 100" aria-label="The clock shows 12:00"></svg>
+      <span class="chk l w" id="s0" style="left:55.5%;top:15.5%;font-size:4.9cqw">Chapter: Fractions</span>
+      <svg class="chalkfx" id="shfx" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <span class="chk l w" id="s1" style="left:58%;top:26.5%;font-size:8.4cqw">1 ÷ 2</span>
+      <span class="chk l w" id="s2" style="left:56%;top:35.5%;font-size:4.3cqw">one pizza, 2 friends</span>
+      <span class="chk w" id="s3" style="left:58%;top:77.5%;font-size:5cqw">Each gets ½.</span>
+      <svg class="cut" id="cutline" viewBox="0 0 100 100" preserveAspectRatio="none"><path d=""/></svg>
+      <div class="zone" id="cutzone" data-nogo></div>
+      <div class="ptr drag" style="--x:41%;--y:20%"></div>
+    </div>
+    <div class="txt" style="--mh:160"><p class="ln b w" style="--s:62">Maths period. Ms. Rao makes it simple:</p><p class="ln w" style="--s:62">dividing means sharing.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i><span class="cue"></span></span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 2b · one pizza, ten friends -->
+<section class="sc" data-id="ten" data-cont>
+  <div class="tag">Class 7 · 2022 · 12:05 pm</div>
+  <div class="body">
+    <div class="fr" id="tenFr"><img class="art" src="art/p4.webp" alt="A clean blackboard; a hand holds chalk">
+      <span class="chk w" id="t10" style="left:50%;top:12%;font-size:8.6cqw">1 ÷ 10</span>
+      <svg class="chalkfx" id="tenfx" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <span class="chk w" id="t10b" style="left:47%;top:84%;font-size:5.6cqw">Each gets <sup>1</sup>/<sub>10</sub>.</span>
+      <div class="tz" id="tenTap" data-tgt style="left:30%;top:24%;width:40%;height:40%"></div>
+      <div class="ptr" style="--x:54%;--y:44%"></div>
+    </div>
+    <div class="txt" style="--mh:250"><div class="bub r" data-who="Ms. Rao"><p class="ln w" style="--s:60">“And 1 ÷ 10? One pizza, ten friends.</p><p class="ln w" style="--s:60">Each gets one-tenth.”</p></div></div>
+  </div>
+  <div class="act"><span class="hint"><i></i><span class="cue"></span></span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 3 · flip and multiply -->
+<section class="sc" data-id="rule" data-cont>
+  <div class="tag">Class 7 · 2022</div>
+  <div class="body">
+    <div class="fr"><img class="art" src="art/p4.webp" alt="A blackboard; a hand with chalk writes the rule for dividing by a fraction">
+      <svg class="mark chalk" id="box" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <span class="chk w" id="r1" style="left:50%;top:31.7%;font-size:5.9cqw">Dividing by a fraction?</span>
+      <span class="chk w" id="r2" style="left:50%;top:42.3%;font-size:6.6cqw">Flip and multiply.</span>
+      <div class="eq" id="eq"><span class="w" id="e1">1</span><span class="op w" id="e2"><i class="dv">÷</i><i class="ml" style="opacity:0">×</i></span><span class="frac w" id="e3"><span class="in"><span class="f fr1"><span>1</span><b></b><span>2</span></span><span class="f bk"><span>2</span><b></b><span>1</span></span></span></span><span class="w" id="e4">= 1 × 2 = 2</span></div>
+    </div>
+    <div class="txt" style="--mh:250"><div class="bub r" data-who="Ms. Rao"><p class="ln w" style="--s:60">“Write it down. It’s coming in Monday’s test.”</p></div><p class="ln w" id="pens" style="--s:60">Thirty pens move at once.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 4 · half a friend -->
+<section class="sc" data-id="think" data-push="76 16">
+  <div class="tag">Class 7 · 2022</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p5.webp" alt="Mira rests her chin on her hand and taps her pencil, thinking of a pizza cut in half beside half a stick-figure girl">
+      <div class="puffs"><i style="left:59.3%;top:34%;width:2.6%;aspect-ratio:1"></i><i style="left:62.2%;top:32.2%;width:3.2%;aspect-ratio:1"></i><i style="left:65.2%;top:29.8%;width:3.8%;aspect-ratio:1"></i></div>
+      <svg class="cloud" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="#f3ead6"><ellipse cx="50" cy="52" rx="44" ry="40"/><circle cx="22" cy="40" r="22"/><circle cx="40" cy="22" r="22"/><circle cx="64" cy="20" r="22"/><circle cx="82" cy="38" r="19"/><circle cx="82" cy="66" r="18"/><circle cx="58" cy="82" r="19"/><circle cx="30" cy="78" r="19"/><circle cx="14" cy="60" r="15"/></g></svg>
+      <svg class="mark pencil" id="doodle" style="left:62%;top:3%;width:30%;height:28%" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <svg class="taps" id="taps" viewBox="0 0 100 100"><path d="M60 40 L85 20 M68 62 L98 56 M52 30 L60 2"/></svg>
+    </div>
+    <div class="txt"><div class="thinks"><p class="thb" id="q1"><span class="w">If dividing means sharing…</span></p><p class="thb r" id="q2"><span class="w">how do you share one pizza with half a friend?</span></p><p class="thb" id="q3"><span class="w">And how did one pizza turn into two?</span></p></div></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 5 · the class giggles; you answer -->
+<section class="sc" data-id="freeze" data-cont data-push="33 39">
+  <div class="tag">Class 7 · 2022</div>
+  <div class="body">
+    <div class="fr" id="frzFr"><img class="art kb" src="art/p6c.webp" alt="Ms. Rao turns from the blackboard, chalk in hand, a question mark beside her">
+      <svg class="mark chalk" id="qmark" style="left:48.7%;top:1.7%;width:25.6%;height:30.8%" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="txt"><p class="ln w" id="f1" style="--s:60">Ms. Rao stops, chalk in hand.</p><p class="ln b r w ask" id="f2" style="--s:58">You’re Ms. Rao now. What do you say?</p>
+      <div class="picks"><button class="pick" data-tgt data-pick="rule" aria-pressed="false">“Just remember the rule.”<small>It’s coming in the test.</small></button><button class="pick" data-tgt data-pick="find" aria-pressed="false">“Let’s find out together.”<small>Bring the pizza back.</small></button></div></div>
+  </div>
+  <div class="act"></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 6 · 1997 -->
+<section class="sc" data-id="then" data-cont data-tr="lens">
+  <div class="tag">Class 7 · 2022</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p7.webp" alt="Ms. Rao smiles, remembering: in a sepia classroom long ago, a girl with braids raises her hand while her teacher keeps writing">
+      <i class="grain"></i><i class="flick"></i>
+      <div class="gboard" id="gb"><span class="chk w" id="p1" style="left:50%;top:30%;font-size:3.9cqw">Class 7 · 1997</span><span class="chk w" id="p2" style="left:50%;top:64%">“Just remember the rule.”</span></div>
+    </div>
+    <div class="txt"><p class="ln w" style="--s:66">She once asked the same question.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 7 · the bell -->
+<section class="sc" data-id="bell" data-push="50 55">
+  <div class="tag">Class 7 · 2022</div>
+  <div class="body">
+    <div class="fr" id="bellFr"><img class="art" src="art/p8.webp" alt="Ms. Rao smiles near a notice board; a clock above it; a desk with books and a pen stand">
+      <svg class="clock" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#f1e6cd" stroke="#6b3f22" stroke-width="8"/><circle cx="50" cy="50" r="39.5" fill="none" stroke="#c9a77a" stroke-width="1.2"/>
+        <g stroke="#2b2622" stroke-width="2.6" stroke-linecap="round" id="ticks"></g>
+        <line id="hh" x1="50" y1="50" x2="50" y2="29" stroke="#2b2622" stroke-width="4.2" stroke-linecap="round" transform="rotate(60 50 50)"/>
+        <line id="mh" x1="50" y1="50" x2="50" y2="17" stroke="#2b2622" stroke-width="2.8" stroke-linecap="round" transform="rotate(342 50 50)"/><circle cx="50" cy="50" r="3.2" fill="#2b2622"/></svg>
+      <svg class="mkr" id="mkr" viewBox="0 0 100 90" aria-hidden="true"><g transform="rotate(-28 50 45)"><rect x="14" y="35" width="70" height="19" rx="5" fill="#f4f4f0" stroke="#c9c9c2" stroke-width="1"/><rect x="14" y="35" width="13" height="19" rx="4" fill="#1f4fb0"/><rect x="38" y="38.5" width="30" height="12" rx="2" fill="#1f4fb0"/><rect x="82" y="33.5" width="16" height="22" rx="5" fill="#1f4fb0"/><rect x="85" y="33.5" width="2.2" height="22" fill="#163a85"/></g></svg>
+      <span class="note w" id="n1" style="left:59.5%;top:35.6%;font-size:4.4cqw">Unit Test: Monday.</span>
+      <span class="note w" id="n2" style="left:59.5%;top:42.4%;font-size:3.6cqw;font-weight:400">Chapter 2 to finish.</span>
+    </div>
+    <div class="txt"><div class="bub r" data-who="Ms. Rao"><p class="ln w" style="--s:60">“Remember the rule, Mira. It’s important.”</p></div><p class="ln b w" id="b2" style="--s:62">The bell rings.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 8 · full marks -->
+<section class="sc" data-id="test" data-cont data-push="76 64">
+  <div class="tag">Class 7 · 2022</div>
+  <div class="body">
+    <div class="fr"><img class="art" src="art/p9.webp" alt="A ruled test paper on a desk with a yellow pencil; a small pizza doodle with a question mark in the margin">
+      <span class="ink w" id="t0" style="left:36%;top:31.2%;font-size:6.6cqw">1 ÷ 2 = 0.5</span>
+      <span class="ink w" id="t1" style="left:36%;top:41.2%;font-size:6.6cqw">1 ÷ ½ = 2</span>
+      <svg class="mark tickbox" id="tick0" style="left:56%;top:24.5%;width:11%;height:10%" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <svg class="mark tickbox" id="tick" style="left:56%;top:34.5%;width:11%;height:10%" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="txt"><p class="ln b w" style="--s:84">Full marks.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 9 · the margin -->
+<section class="sc" data-id="margin" data-cont>
+  <div class="tag">Class 7 · 2022</div>
+  <div class="body">
+    <div class="fr"><img class="art" src="art/p10.webp" alt="Mira's hand closes a navy notebook over a margin doodle of a pizza and a question mark"><i class="qglow"></i><i class="closing"></i></div>
+    <div class="txt"><p class="ln w" style="--s:68">The question is still in the margin.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 10 · which one -->
+<section class="sc" data-id="last">
+  <div class="tag">Class 7 · 2022</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p11.webp" alt="An empty classroom in late sunlight; a closed navy notebook and a pencil on a desk"><i class="sun s2"></i><canvas class="motes"></canvas><div class="sticky" id="sticky" style="right:3%;top:4%"></div></div>
+    <div class="txt"><p class="ln w" style="--s:60">The answer got full marks.</p><p class="ln w" style="--s:60">The question got none.</p><p class="ln b r w" style="--s:72">Which one will Mira stop bringing to class?</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 11 · end -->
+<section class="sc end" data-id="end">
+  <h2>The Question<br>With No Pizza<span aria-hidden="true"></span></h2>
+  <p>Some questions are worth more than full marks.</p>
+  <div class="row"><button class="chip" id="again">Watch again</button><button class="chip ink" id="copy">Copy link</button></div>
+  <small>Class 7 · 2022</small>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+</div>
+<button id="start" aria-label="Begin the story"><div class="stage" aria-hidden="true"><div class="cam"><div class="tbl"></div><div class="cray c1"></div><div class="cray c2"></div><div class="shd"></div><div class="bk"><div class="e bkc"></div><div class="e sp"></div><div class="e er"></div><div class="e eb"></div><div class="e et"></div><div class="pg"></div><div class="cvz"><div class="cvr"><div class="fc"><img class="cv" src="art/p1.webp" onload="this.closest('#start').classList.add('in')" alt="The Question With No Pizza: Mira raises her hand in class"><div class="cvt"><span>The Question</span><span>With No Pizza</span></div></div><div class="bkf"></div></div></div></div></div></div><div class="ct"><h1>The Question With No Pizza</h1><p id="ld">Opening… 0%</p><div class="go">Tap to begin</div><p class="sm">Sound on · tap to turn the page</p></div></button><script>(function(){var a=document.getElementById('app'),W=innerWidth,H=innerHeight,w=W<=H*.62?W:Math.round(H*.5625);if(a){a.style.width=w+'px';a.style.height=H+'px'}document.documentElement.style.setProperty('--u',w/1080+'px');setTimeout(function(){var s=document.getElementById('start');s&&s.classList.add('in')},1500)})()</script>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="crayonS" filterUnits="userSpaceOnUse" x="-50%" y="-50%" width="200%" height="200%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="2" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="3.5" seed="7" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.8" result="ga"/>
+    <feComposite in="d" in2="ga" operator="in"/>
+  </filter>
+  <filter id="chalkF" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="5" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.9 1.75" result="ga"/>
+    <feComposite in="SourceGraphic" in2="ga" operator="in"/>
+  </filter>
+</svg>
+
+<script src="../_lib/gsap.min.js"></script>
+<script src="../_lib/sfx.js"></script>
+<script src="../_lib/core.js"></script>
+<script src="story.js"></script>
+<script src="../_lib/gl.js"></script>
+</body>
+</html>

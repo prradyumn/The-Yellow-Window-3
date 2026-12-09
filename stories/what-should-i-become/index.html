@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c1a10">
+<title>What Should I Become?</title><link rel="preload" href="art/p1.webp" as="image">
+<link rel="stylesheet" href="../_lib/book.css">
+<style>
+/* VOICE: a quiet staff-room story across eighteen years, told like a short film on a phone
+   IDEA: the same room, the same desk, three certain answers pinned to the cork board, then the phone buzzes
+   PICTURE: the original illustrations; years, cards, pencil doodles and stamps drawn live on top */
+.fr{container-type:inline-size}
+.fr>*:not(img):not(.glc){z-index:3}
+.mark.pencil path{stroke:#3b3330;stroke-width:calc(6*var(--u));filter:url(#crayonS)}
+.tag b{font-weight:700}
+/* the years */
+.yr{position:absolute;left:0;right:0;bottom:0;height:13%;z-index:7!important;touch-action:none;cursor:grab;background:linear-gradient(rgba(255,245,226,0),rgba(255,245,226,.92) 46%)}
+.yr .l0,.yr .l1{position:absolute;left:12%;top:52%;height:.55cqw;margin-top:-.27cqw;border-radius:1cqw;background:rgba(81,67,54,.55)}
+.yr .l0{right:13%}.yr .l1{width:0;background:var(--red)}
+.yr .t{position:absolute;top:52%;transform:translateX(-50%);padding-top:1.5cqw;font-weight:700;font-size:3.3cqw;line-height:1;color:#514336}
+.yr .t::before{content:"";position:absolute;left:50%;top:-.8cqw;width:1.6cqw;height:1.6cqw;margin-left:-.8cqw;border-radius:50%;background:currentColor}
+.yr .t.on{color:var(--red)}
+.yr .k{position:absolute;top:52%;width:4.6cqw;height:4.6cqw;margin:-2.3cqw 0 0 -2.3cqw;border-radius:50%;background:var(--red);border:.6cqw solid #fff5e2;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.3)}
+.sc.ready .yr .k{animation:kpulse 1.5s ease-in-out infinite}
+@keyframes kpulse{0%,100%{box-shadow:0 .4cqw 1cqw rgba(0,0,0,.3),0 0 0 0 rgba(161,58,53,.5)}60%{box-shadow:0 .4cqw 1cqw rgba(0,0,0,.3),0 0 0 2.6cqw rgba(161,58,53,0)}}
+/* answers pinned to the cork board */
+.card{position:absolute;left:var(--x);top:var(--y);padding:.25em .5em .3em;background:var(--c,#fffaf0);color:#2e2620;font-weight:700;font-size:var(--f,3.1cqw);line-height:1;white-space:nowrap;box-shadow:.3cqw .5cqw .8cqw rgba(40,20,5,.35);opacity:0}
+.card::before{content:"";position:absolute;left:50%;top:-.35em;width:.62em;height:.62em;margin-left:-.31em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#c62828 60%,#7d1414);box-shadow:.08em .12em .12em rgba(0,0,0,.4)}
+/* the year counter that flies out of the calendar */
+.yfly{position:absolute;z-index:50;background:#fbf6ea;border-radius:calc(10*var(--u));box-shadow:0 calc(20*var(--u)) calc(50*var(--u)) rgba(30,15,5,.45);overflow:hidden;pointer-events:none}
+.yfly .hd{height:20%;background:#eaa39b;position:relative}
+.yfly .hd::before,.yfly .hd::after{content:"";position:absolute;top:30%;width:5%;aspect-ratio:1;border-radius:50%;background:#c9a24b;box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.yfly .hd::before{left:20%}.yfly .hd::after{right:20%}
+.yfly b{position:absolute;left:0;right:0;top:20%;bottom:0;display:grid;place-items:center;font-weight:700;color:var(--ink);line-height:1;
+  background:repeating-linear-gradient(90deg,rgba(80,110,170,.16) 0 2px,rgba(0,0,0,0) 2px 14.28%),repeating-linear-gradient(rgba(80,110,170,.16) 0 2px,rgba(0,0,0,0) 2px 20%)}
+.ypg{position:absolute;z-index:51;background:#fbf6ea;border-top:calc(6*var(--u)) solid #eaa39b;box-shadow:0 calc(6*var(--u)) calc(14*var(--u)) rgba(30,15,5,.3);pointer-events:none;transform-origin:50% 0}
+/* doodles out of the sketchbook */
+.dd{position:absolute;z-index:8!important;overflow:visible}
+/* the phone */
+.rings{position:absolute;left:58%;top:76%;width:28%;height:20%;overflow:visible;pointer-events:none}
+.rings ellipse{fill:none;stroke:#8ff5e0;stroke-width:.9;opacity:0;transform-origin:50% 50%;transform-box:fill-box}
+.phz{position:absolute;left:60%;top:76%;width:26%;height:20%;border:0;background:none;padding:0;z-index:6!important;cursor:pointer;border-radius:30%}
+.notif{position:absolute;left:50%;top:58%;width:74%;padding:2.4cqw 3cqw 2.8cqw;border-radius:3.4cqw;background:rgba(24,29,33,.9);color:#eef2f2;font:400 3.2cqw/1.25 -apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2cqw 5cqw rgba(0,0,0,.45);opacity:0;transform:translate(-50%,-50%);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.notif .h{display:flex;align-items:center;gap:1.6cqw;margin-bottom:1.2cqw;font-size:2.7cqw;opacity:.85}
+.notif .a{width:5.4cqw;height:5.4cqw;border-radius:50%;background:#2a8073;display:grid;place-items:center;font-weight:700;font-size:3cqw;color:#fff}
+.notif .h b{font-size:3.2cqw;opacity:1}.notif .h span{margin-left:auto}
+.notif p{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* the old answers */
+.ans{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:.15em .35em;font-weight:700;font-size:6.2cqw;line-height:1;color:#3b2a1e;white-space:nowrap;z-index:6!important}
+.ans::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:.3em;background:rgba(255,250,236,.75);box-shadow:.3cqw .5cqw 1cqw rgba(60,30,10,.25);opacity:0;transition:opacity .4s}
+.sc.await .ans::before{opacity:1}
+.ans .stamp{left:50%;top:50%;font-size:2.9cqw;margin:-.8em 0 0 -2.6em;border-width:.5cqw}
+/* 2013: the teacher cuts in over Sana */
+.cutin{position:relative}
+.cutin .sana{max-width:78%}
+.cutin .tch{position:relative;z-index:2;margin-top:calc(4*var(--u));margin-left:auto;max-width:86%}
+/* the phone: Mira waits, the call shows on screen */
+.inset{position:absolute;left:2.2%;top:2.4%;width:23%;height:37.5%;border:.9cqw solid #fffaf0;box-shadow:0 1cqw 2cqw rgba(30,20,10,.45);overflow:hidden;transform:rotate(-2.5deg);opacity:0}
+.inset i{position:absolute;inset:0;background:url(art/p6.webp) 6.25% 15%/278% 167% no-repeat}
+.callc{position:absolute;left:57%;top:5%;width:36%;height:66%;border-radius:4.4cqw;background:linear-gradient(170deg,#203a37,#0f1d1c 70%);border:.9cqw solid #0c1312;box-shadow:0 2cqw 5cqw rgba(0,0,0,.5);color:#eef6f4;display:flex;flex-direction:column;align-items:center;padding-top:5cqw;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;opacity:0;transform-origin:62% 118%}
+.callc .cs{font-size:2.6cqw;opacity:.85;height:3.4cqw}
+.callc .cs .on{display:none}.callc.live .cs .in{display:none}.callc.live .cs .on{display:inline}
+.callc .av{margin-top:4cqw;width:13cqw;height:13cqw;border-radius:50%;background:#2a8073;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:6.4cqw;box-shadow:0 0 0 0 rgba(143,245,224,.5);animation:avring 1.4s ease-out infinite}
+.callc.live .av{animation:none}
+@keyframes avring{0%{box-shadow:0 0 0 0 rgba(143,245,224,.55)}100%{box-shadow:0 0 0 4cqw rgba(143,245,224,0)}}
+.callc .nm{margin-top:2.2cqw;font-size:4.4cqw}
+.callc .sub{font-size:2.3cqw;opacity:.7;margin-top:.6cqw}
+.callc .wave{display:flex;gap:.7cqw;align-items:center;height:6cqw;margin-top:3cqw;opacity:0}
+.callc.live .wave{opacity:1}
+.callc .wave i{width:.8cqw;height:30%;border-radius:1cqw;background:#8ff5e0;animation:wv .9s ease-in-out infinite}
+.callc .wave i:nth-child(2n){animation-delay:-.3s}.callc .wave i:nth-child(3n){animation-delay:-.6s}
+@keyframes wv{0%,100%{height:25%}50%{height:100%}}
+.callc .btns{position:absolute;bottom:4.5cqw;left:0;right:0;display:flex;justify-content:space-around}
+.callc .btns>*{width:9.6cqw;height:9.6cqw;border-radius:50%;display:grid;place-items:center;border:0;padding:0}
+.callc .btns svg{width:55%;height:55%}
+.callc .dec{background:#d9453b}.callc .acc{background:#2fb35a;cursor:pointer;animation:accw 1s ease-in-out infinite}
+@keyframes accw{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}}
+.callc.live .btns{opacity:0;pointer-events:none}
+/* the big question mark with the three old answers inside it */
+.bigq{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:5!important}
+.bigq .qedge{fill:none;stroke:#3b2a1e;stroke-width:11.2;stroke-linecap:round;opacity:.85}
+.bigq .qband{fill:none;stroke:#fff6e2;stroke-width:9.6;stroke-linecap:round}
+.bigq .qdot{fill:#fff6e2;stroke:#3b2a1e;stroke-width:.8}
+.bigq .qw{font-family:Caveat,cursive;font-weight:700;font-size:5.4px;fill:#3b2a1e;dominant-baseline:central}
+.bigq .qhits circle{fill:transparent;cursor:pointer}
+.stamp.qs{font-size:2.7cqw;border-width:.5cqw;margin:-.75em 0 0 -2.5em}
+.qglow{position:absolute;left:85.4%;top:36.6%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,246,200,.85),rgba(255,246,200,0) 65%);opacity:0;mix-blend-mode:screen;z-index:2!important}
+/* the page that tears off */
+.leaf{position:absolute;left:68.4%;top:16.8%;width:12.2%;height:12.4%;background:url(art/p10.webp) -68.4cqw -16.8cqw/100cqw 100cqw no-repeat;transform-origin:50% 0;opacity:0;box-shadow:0 .4cqw .8cqw rgba(0,0,0,0)}
+.motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.end h2 span{display:inline-block;width:.18em;height:.62em;margin-left:.1em;vertical-align:-.04em;border-radius:.05em;background:linear-gradient(#f2b632 0 78%,#e88f8a 0 88%,#9a9a9a 0);transform:rotate(18deg)}
+#start .cvt{color:#1d5752;font-size:calc(104*var(--u));top:7%;line-height:1.02;text-shadow:0 0 calc(10*var(--u)) rgba(255,240,190,.5)}
+#start .cvt span{display:block}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="bars" id="bars"></div>
+<button id="snd" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div class="navz" id="nzL" aria-hidden="true">‹</div><div class="navz" id="nzR" aria-hidden="true">›</div>
+<div id="coach" aria-hidden="true"><div class="l">‹<br>back</div><div class="r"><svg viewBox="0 0 24 24"></svg>Tap anywhere<br>to turn the page</div></div>
+<div id="book">
+
+<!-- 1 · the question at the door -->
+<section class="sc" data-id="door" data-push="68 27">
+  <div class="tag">Class 12 · 2026</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p2.webp" alt="Mira stands at the staff-room door and asks her teacher a question; the teacher smiles from her desk"><i class="sun"></i></div>
+    <div class="txt"><div class="bub l" data-who="Mira"><p class="ln w" style="--s:66">“Ma’am, what should I become?”</p></div></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 2 · 2008 -->
+<section class="sc yrs" data-id="y2008" data-tr="years" data-yr="2008" data-k="0" data-cal="61.8 14.8 21">
+  <div class="tag"><b>2008</b></div>
+  <div class="body">
+    <div class="fr"><img class="art" src="art/p3.webp" alt="2008: the teacher marks papers while Rohan shows her his Maths Olympiad certificate">
+      <i class="card" data-r="-7" style="--x:45.5%;--y:16%">Kota · IIT</i><i class="card" data-r="5" style="--x:48%;--y:3.5%;--c:#e6f0fb">Bengaluru</i><i class="card" data-r="-3" style="--x:53%;--y:22%;--c:#e8f6e4">Data Science</i>
+      <div class="yr" data-nogo data-fix></div>
+    </div>
+    <div class="txt" style="--mh:420"><p class="ln w" data-s="1" style="--s:56">Rohan, 98 in maths.</p><div class="bub r" data-who="Ma’am"><p class="ln w" data-s="2" style="--s:56">“Engineering.</p><p class="ln w" data-s="2" style="--s:56">Join coaching in Kota. Crack IIT.”</p></div></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap or drag the years</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 3 · 2013 -->
+<section class="sc yrs" data-id="y2013" data-cont data-tr="lapse" data-yr="2013" data-k="1" data-cal="61.8 14.8 21">
+  <div class="tag"><b>2013</b></div>
+  <div class="body">
+    <div class="fr"><img class="art" src="art/p4.webp" alt="2013: Sana hugs a sticker-covered laptop while the teacher answers her">
+      <i class="card" data-r="-7" style="--x:45.5%;--y:16%">Kota · IIT</i><i class="card" data-r="5" style="--x:48%;--y:3.5%;--c:#e6f0fb">Bengaluru</i><i class="card" data-r="-3" style="--x:53%;--y:22%;--c:#e8f6e4">Data Science</i>
+      <div class="yr" data-nogo data-fix></div>
+    </div>
+    <div class="txt" style="--mh:470"><p class="ln w" data-s="1" style="--s:56">Sana, who loves computers.</p><div class="cutin"><div class="bub l sana" data-who="Sana"><p class="ln w" data-s="2" style="--s:56">“Ma’am, what should I—</p></div><div class="bub r tch" data-who="Ma’am"><p class="ln w" data-s="3" style="--s:56">“Computer Science.</p><p class="ln w" data-s="3" style="--s:56">Bengaluru is hiring everyone.”</p></div></div><p class="ln w" data-s="4" style="--s:56">She answers before Sana</p><p class="ln w" data-s="4" style="--s:56">finishes the question.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap or drag the years</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 4 · 2019 -->
+<section class="sc yrs" data-id="y2019" data-cont data-tr="lapse" data-yr="2019" data-k="2" data-cal="61.8 14.8 21">
+  <div class="tag"><b>2019</b></div>
+  <div class="body">
+    <div class="fr"><img class="art" src="art/p5.webp" alt="2019: Arjun holds open a ledger of numbers; the teacher, now greying, answers with a wave of her hand">
+      <i class="card" data-r="-7" style="--x:45.5%;--y:16%">Kota · IIT</i><i class="card" data-r="5" style="--x:48%;--y:3.5%;--c:#e6f0fb">Bengaluru</i><i class="card" data-r="-3" style="--x:53%;--y:22%;--c:#e8f6e4">Data Science</i>
+      <div class="yr" data-nogo data-fix></div>
+    </div>
+    <div class="txt" style="--mh:420"><p class="ln w" data-s="1" style="--s:56">Arjun, who loves numbers.</p><div class="bub r" data-who="Ma’am"><p class="ln w" data-s="2" style="--s:56">“Data science.</p><p class="ln w" data-s="2" style="--s:56">It’s the job of the future.”</p></div><p class="ln b w" data-s="3" style="--s:58">Certain. Always certain.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap or drag the years</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 5 · Mira, 2026 -->
+<section class="sc yrs" data-id="mira" data-cont data-tr="lapse" data-yr="2026" data-k="3" data-cal="73.3 21 14">
+  <div class="tag">Class 12 · <b>2026</b></div>
+  <div class="body">
+    <div class="fr" id="miraFr"><img class="art kb" src="art/p6.webp" alt="Mira, holding a blue book and an open sketchbook of drawings, asks the teacher, who listens with her chin on her hand">
+      <i class="card" data-r="5" style="--x:64%;--y:10.5%;--c:#e6f0fb;--f:2.2cqw">Bengaluru</i><i class="card" data-r="-4" style="--x:69.5%;--y:19%;--c:#e8f6e4;--f:2.2cqw">Data Science</i><i class="card" data-r="-8" style="--x:63.6%;--y:24.5%;--f:2.2cqw">Kota · IIT</i>
+      <svg class="mark pencil dd" id="d1" style="left:40%;top:5%;width:12%;height:15%" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <svg class="mark pencil dd" id="d2" style="left:53%;top:3%;width:8%;height:15%" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <svg class="mark pencil dd" id="d3" style="left:42%;top:22%;width:8%;height:5%" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <svg class="mark pencil dd" id="d4" style="left:54.5%;top:20.5%;width:6.5%;height:7%" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <div class="yr" data-nogo data-fix></div>
+    </div>
+    <div class="txt" style="--mh:420"><p class="ln w" data-s="1" style="--s:58">Mira. Good at maths.</p><p class="ln w" data-s="1" style="--s:58">Draws in every margin.</p><p class="ln b w" data-s="2" style="--s:62">Same question.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 6 · the phone -->
+<section class="sc" data-id="phone" data-push="40 20">
+  <div class="tag">Class 12 · 2026</div>
+  <div class="body">
+    <div class="fr" id="phoneFr"><img class="art kb" src="art/p7.webp" alt="The teacher, pen in hand, turns towards a phone glowing on her desk">
+      <svg class="rings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="52" rx="30" ry="18"/><ellipse cx="50" cy="52" rx="30" ry="18"/><ellipse cx="50" cy="52" rx="30" ry="18"/></svg>
+      <div class="inset" id="miraIn" aria-label="Mira, still standing at the desk, waits"><i></i></div>
+      <button class="phz" id="phz" aria-label="Answer the call"></button>
+      <div class="callc" id="call" aria-live="polite">
+        <div class="cs"><span class="in">Incoming call…</span><span class="on">On call · <b class="tm">00:00</b></span></div>
+        <i class="av">S</i><b class="nm">Sana</b><span class="sub">Class of 2013 · Bengaluru</span>
+        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="btns"><span class="dec" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85a.99.99 0 0 1-1.41-.02L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.39.39.39 1.02 0 1.41l-2.48 2.48a.99.99 0 0 1-1.41.02c-.79-.73-1.68-1.36-2.66-1.85a1 1 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z" fill="#fff"/></svg></span><button class="acc" id="acc" data-tgt aria-label="Answer the call"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg></button></div>
+      </div>
+      <div class="ptr" style="--x:83%;--y:61%"></div>
+    </div>
+    <div class="txt" style="--mh:300"><div class="bub l" data-who="Sana"><p class="ln w" style="--s:56">“Ma’am, they let half our team go.</p><p class="ln w" style="--s:56">AI writes most of the code now.</p><p class="ln w" style="--s:56">What should I learn next?”</p></div></div>
+  </div>
+  <div class="act"><span class="hint"><i></i><span class="cue"></span></span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 7 · three old answers -->
+<section class="sc" data-id="answers" data-cont>
+  <div class="tag">Class 12 · 2026</div>
+  <div class="body">
+    <div class="fr" id="ansFr"><img class="art" src="art/p8.webp" alt="Mira, seen from behind, waits; the teacher frowns at the glowing phone, a question mark above her">
+      <i class="qglow"></i>
+      <svg class="bigq" id="bigq" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Kota, Bengaluru and Data Science, written inside one big question mark">
+        <defs><path id="qpath" d="M57 22 C55 2 94 -2 94 15 C94 27 85 28 85 39"/></defs>
+        <use href="#qpath" class="qedge"/><use href="#qpath" class="qband"/><circle class="qdot" cx="85" cy="50" r="4.6"/>
+        <g class="qwords"><text class="qw" data-a="0" data-tgt><textPath href="#qpath">Kota</textPath></text><text class="qw" data-a="1" data-tgt><textPath href="#qpath">Bengaluru</textPath></text><text class="qw" data-a="2" data-tgt><textPath href="#qpath">Data Science</textPath></text></g>
+        <g class="qhits"><circle data-a="0" r="7"/><circle data-a="1" r="7"/><circle data-a="2" r="7"/></g>
+      </svg>
+      <div class="ptr" id="qptr" style="--x:60%;--y:12%"></div>
+      <i class="stamp qs">EXPIRED</i><i class="stamp qs">EXPIRED</i><i class="stamp qs">EXPIRED</i>
+    </div>
+    <div class="txt"><p class="ln b r w" id="aq" style="--s:62">Which answer do you give Mira?</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i><span class="cue"></span></span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 8 · the real question -->
+<section class="sc" data-id="ask" data-push="50 40">
+  <div class="tag">Class 12 · 2026</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p9.webp" alt="Mira and the teacher sit side by side at the desk, smiling at each other; Mira's sketchbook lies open between them"><i class="sun s2"></i>
+      <svg class="mark pencil dd" id="q1" style="left:21%;top:3%;width:10%;height:12%" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <svg class="mark pencil dd" id="q2" style="left:34%;top:2.5%;width:7%;height:12%" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <svg class="mark pencil dd" id="q3" style="left:44%;top:4%;width:6%;height:7%" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="txt"><div class="bub r" data-who="Ma’am"><p class="ln w" style="--s:58">“Mira… tell me.</p><p class="ln w" style="--s:58">What kind of problem makes you</p><p class="ln w" style="--s:58">forget to check the time?”</p></div></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 9 · the empty desk -->
+<section class="sc" data-id="last">
+  <div class="tag">Class 12 · 2026</div>
+  <div class="body">
+    <div class="fr" id="lastFr"><img class="art kb" src="art/p10.webp" alt="The staff room is empty in late sunlight: two chairs, a stack of papers and a red pen on the desk"><i class="sun s2"></i><canvas class="motes"></canvas><i class="leaf"></i></div>
+    <div class="txt"><p class="ln w" style="--s:66">Kota? Bengaluru? Data science?</p><p class="ln b r w" style="--s:68">What can we teach Mira</p><p class="ln b r w" style="--s:68">that has no expiry date?</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 10 · end -->
+<section class="sc end" data-id="end">
+  <h2>What Should<br>I Become?<span aria-hidden="true"></span></h2>
+  <p>What can we teach Mira that has no expiry date?</p>
+  <div class="row"><button class="chip" id="again">Watch again</button><button class="chip ink" id="copy">Copy link</button></div>
+  <small>Class 12 · 2026</small>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+</div>
+<button id="start" aria-label="Begin the story"><div class="stage" aria-hidden="true"><div class="cam"><div class="tbl"></div><div class="cray c1"></div><div class="cray c2"></div><div class="shd"></div><div class="bk"><div class="e bkc"></div><div class="e sp"></div><div class="e er"></div><div class="e eb"></div><div class="e et"></div><div class="pg"></div><div class="cvz"><div class="cvr"><div class="fc"><img class="cv" src="art/p1.webp" onload="this.closest('#start').classList.add('in')" alt="What Should I Become? Mira, holding her books, looks up, lost in thought"><div class="cvt"><span>What Should</span><span>I Become?</span></div></div><div class="bkf"></div></div></div></div></div></div><div class="ct"><h1>What Should I Become?</h1><p id="ld">Opening… 0%</p><div class="go">Tap to begin</div><p class="sm">Sound on · tap to turn the page</p></div></button><script>(function(){var a=document.getElementById('app'),W=innerWidth,H=innerHeight,w=W<=H*.62?W:Math.round(H*.5625);if(a){a.style.width=w+'px';a.style.height=H+'px'}document.documentElement.style.setProperty('--u',w/1080+'px');setTimeout(function(){var s=document.getElementById('start');s&&s.classList.add('in')},1500)})()</script>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="crayonS" filterUnits="userSpaceOnUse" x="-50%" y="-50%" width="200%" height="200%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="2" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="3.5" seed="7" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.8" result="ga"/>
+    <feComposite in="d" in2="ga" operator="in"/>
+  </filter>
+</svg>
+
+<script src="../_lib/gsap.min.js"></script>
+<script src="../_lib/sfx.js"></script>
+<script src="../_lib/core.js"></script>
+<script src="story.js"></script>
+<script src="../_lib/gl.js"></script>
+</body>
+</html>

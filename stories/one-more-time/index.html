@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c1a10">
+<title>One More Time?</title><link rel="preload" href="art/p1.webp" as="image">
+<link rel="stylesheet" href="../_lib/book.css">
+<style>
+/* VOICE: a granddaughter remembers her Nanu: the man who fixed the antenna for the whole colony, now copying app steps into a diary
+   IDEA: the diary, the update, the roof in 1996; you write, you tap, you tune
+   PICTURE: the original illustrations; ink, phone screens, TV static and medals made live on top */
+@font-face{font-family:"Nanum Pen Script";src:url(fonts/nanum-pen-script.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Reenie Beanie";src:url(fonts/reenie-beanie.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Covered By Your Grace";src:url(fonts/covered-by-your-grace.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gochi Hand";src:url(fonts/gochi-hand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nothing You Could Do";src:url(fonts/nothing-you-could-do.woff2) format("woff2");font-display:swap}
+/* Nanu's handwriting: ?hand=nanum (default) | covered | reenie | gochi | nothing | patrick */
+:root{--hf:"Nanum Pen Script";--hs:1.42}
+:root[data-hand=covered]{--hf:"Covered By Your Grace";--hs:1.02}
+:root[data-hand=reenie]{--hf:"Reenie Beanie";--hs:1.4}
+:root[data-hand=gochi]{--hf:"Gochi Hand";--hs:.9}
+:root[data-hand=nothing]{--hf:"Nothing You Could Do";--hs:.82}
+:root[data-hand=patrick]{--hf:"Patrick Hand";--hs:1}
+.fr{container-type:inline-size}
+.fr>*:not(img):not(.glc){z-index:3}
+.mark.pencil path{stroke:#3b3330;stroke-width:calc(6*var(--u));filter:url(#crayonS)}
+.mark.white path{stroke:#fff8e6;stroke-width:calc(8*var(--u));filter:url(#crayonS)}
+.mark.ink path{stroke:#27345e;stroke-width:calc(6*var(--u))}
+.rip{position:absolute;width:7%;aspect-ratio:1;margin:-3.5% 0 0 -3.5%;border-radius:50%;border:.6cqw solid rgba(255,255,255,.95);opacity:0;pointer-events:none}
+/* diary */
+.step{position:absolute;font-family:var(--hf),"Patrick Hand",cursive;font-size:calc(5.5cqw*var(--hs));line-height:1;color:#2b3a67;white-space:nowrap;transform:translateY(-50%) rotate(-.6deg)}
+.step .ch{font-style:normal;white-space:pre;display:inline-block}
+.nib{position:absolute;left:0;top:0;width:13%;height:13%;margin:-11.6% 0 0 -.6%;opacity:0;pointer-events:none;z-index:7!important}
+.nib svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(.6cqw .9cqw .5cqw rgba(40,20,0,.35))}
+/* diary | app */
+.mbg{filter:blur(5px) brightness(.72) saturate(1.1);transform:scale(1.12)}
+.dpage{position:absolute;left:3.5%;top:9%;width:47%;height:80%;border-radius:1.2cqw 2.4cqw 2.4cqw 1.2cqw;transform:rotate(-2.4deg);box-shadow:1cqw 1.4cqw 2cqw rgba(30,15,5,.45);
+  background:linear-gradient(90deg,transparent 13%,rgba(200,70,60,.45) 13%,rgba(200,70,60,.45) 13.6%,transparent 13.6%),repeating-linear-gradient(180deg,#fbf1dc 0 calc(10% - 2px),#bccbe0 calc(10% - 2px) 10%) 0 5%/100% 100%,#fbf1dc}
+.dpage .pin{position:absolute;left:17%;top:3.5%;font-weight:700;font-size:3.4cqw;line-height:1;color:#8b5a3c;white-space:nowrap}
+.dpage .step{left:17%;right:4%;white-space:normal;font-size:calc(4.3cqw*var(--hs));line-height:1.05;transform:translateY(-50%) rotate(-.5deg);border-radius:.4em;padding:.05em .1em;transition:background .4s}
+.dpage .step.on{background:rgba(122,69,196,.14)}
+.dpage .tk{position:absolute;left:-12%;top:50%;width:9%;aspect-ratio:1;margin-top:-5%;overflow:visible}
+.dpage .tk path{fill:none;stroke:#2f8a4d;stroke-width:calc(7*var(--u));stroke-linecap:round;stroke-linejoin:round}
+.mph{left:55.5%!important;top:7.5%!important;width:40%!important;height:83%!important;transform:rotate(2deg);border-width:1.3cqw!important;font-family:-apple-system,"Segoe UI",Roboto,sans-serif!important}
+.mph .home,.mph .appv{position:absolute;inset:0}
+.mph .clk{position:absolute;left:0;right:0;top:12%;text-align:center;font-weight:300;font-size:6.6cqw;line-height:1;color:#2b2b2b}
+.mph .home{background:linear-gradient(170deg,#dfe8f5,#f7e9df)}
+.mph .apps{position:absolute;left:10%;right:10%;top:34%;display:grid;grid-template-columns:repeat(3,1fr);gap:3.2cqw 2.4cqw}
+.mph .apps i{aspect-ratio:1;border-radius:2.2cqw;box-shadow:0 .4cqw .8cqw rgba(0,0,0,.18);display:grid;place-items:center}
+.mph .apps i.ride{background:#7a45c4}
+.mph .apps i svg{width:70%;height:70%}
+.mph .albl{position:absolute;left:10%;width:26.7%;top:67%;text-align:center;font-size:2.3cqw;color:#333}
+.mph .appv{background:#fbfaf6;opacity:0}
+.mph .tt{top:9%;font-size:3cqw;font-weight:600}
+.mph .map{top:16%;height:38%}
+.mph .fld{top:59%;height:10%;font-size:2.8cqw;border:.4cqw solid transparent;transition:border-color .3s}
+.mph .fld.on{border-color:#7a45c4;background:#fff}
+.mph .go{top:71%;height:10%;font-size:3cqw;font-family:inherit;font-weight:600}
+.mph .toast{position:absolute;left:8%;right:8%;bottom:4%;padding:1.6cqw 0;border-radius:1.6cqw;background:#2f8a4d;color:#fff;text-align:center;font-size:2.8cqw;font-weight:600;opacity:0}
+.mlinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:5!important}
+.mlinks path{fill:none;stroke:#7a45c4;stroke-width:calc(7*var(--u));stroke-linecap:round;filter:drop-shadow(0 0 .6cqw rgba(255,255,255,.9))}
+.mlinks circle{fill:#7a45c4;stroke:#fff;stroke-width:calc(4*var(--u))}
+.mring{position:absolute;width:12%;aspect-ratio:1;margin:-6% 0 0 -6%;border-radius:50%;border:.7cqw solid #7a45c4;opacity:0;pointer-events:none;z-index:6!important}
+.mz{height:100%!important;cursor:pointer!important}
+.uz{position:absolute;left:40%;top:52%;width:40%;height:18%;z-index:6!important;touch-action:none;cursor:crosshair}
+/* gate: the photo on top, the two phones below */
+.fr.gate{background:#f5e6c8}
+.fr.gate>img.art{height:42.8%;object-position:50% 58%}
+.pnl{position:absolute;left:0;right:0;top:42.8%;bottom:0;background:#f5e6c8;border-top:calc(4*var(--u)) solid var(--line);z-index:2!important}
+.pnl .lav{position:absolute;inset:0;background:#ece3f7;clip-path:polygon(54% 0,100% 0,100% 100%,45% 100%)}
+.pnl .seam{position:absolute;inset:0;width:100%;height:100%}
+.lbl{position:absolute;top:48.6%;font-weight:700;font-size:4.7cqw;line-height:1;color:#4a3426;white-space:nowrap}
+.lbl.af{color:#5b2f91}
+.ph{position:absolute;top:53%;width:28%;height:43.5%;border-radius:3.6cqw;background:#fbfaf6;border:1.1cqw solid #26303a;box-shadow:1cqw 1.2cqw 0 rgba(38,48,58,.3);overflow:hidden;font-family:"Patrick Hand",cursive;color:#2b2b2b}
+.ph .nb{position:absolute;left:33%;top:2.4%;width:34%;height:2.6%;border-radius:2cqw;background:#26303a}
+.ph .tt{position:absolute;left:0;right:0;top:8%;text-align:center;font-size:2.6cqw;line-height:1}
+.ph .map{position:absolute;left:6%;top:16%;width:88%;height:40%;border-radius:1.4cqw;overflow:hidden}
+.ph .fld{position:absolute;left:6%;width:88%;top:61%;height:11%;border-radius:1.2cqw;background:#ecebf7;display:grid;place-items:center;font-size:2.5cqw;line-height:1}
+.ph .go{position:absolute;left:6%;width:88%;top:76.5%;height:11%;border-radius:1.2cqw;background:#7a45c4;color:#fff;display:grid;place-items:center;font:inherit;font-size:2.7cqw;line-height:1;border:0;padding:0;z-index:2}
+.ph .upd{position:absolute;inset:0;background:rgba(251,250,246,.94);display:grid;place-content:center;justify-items:center;gap:1.4cqw;font-size:2.5cqw;opacity:0;z-index:3}
+.ph .upd i{display:block;width:16cqw;height:1cqw;border-radius:1cqw;background:#e3dcef;overflow:hidden;position:relative}
+.ph .upd i b{position:absolute;left:0;top:0;bottom:0;width:0;background:#7a45c4}
+.ph.af .map{top:6%;height:52%}
+.ph.af .srch{position:absolute;left:8%;right:8%;top:10%;height:9.5%;border-radius:1.2cqw;background:#fff;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.18);display:grid;place-items:center;font-size:2.3cqw;line-height:1;z-index:2}
+.ph.af .crd{position:absolute;left:5%;right:5%;top:62%;height:32%;border-radius:1.4cqw;background:#fff;border:.35cqw solid #e2dfe8;padding:1.8cqw 2cqw;font-size:2.4cqw;line-height:1.3}
+.ph.af .crd small{display:block;font-size:1.9cqw}
+.ph.af .arr{position:absolute;right:2cqw;bottom:2cqw;width:5.4cqw;height:5.4cqw;border-radius:50%;background:#7a45c4;color:#fff;display:grid;place-items:center;font-size:3cqw;line-height:1}
+/* the unsaid question */
+.hm{position:absolute;left:40%;top:25%;width:17%;height:10.5%;border-radius:50%;background:#fffdf7;border:.55cqw solid #514336;display:flex;align-items:center;justify-content:center;gap:1.4cqw;transform-origin:10% 100%;opacity:0}
+.hm::after{content:"";position:absolute;left:8%;bottom:-24%;width:22%;height:40%;background:#fffdf7;border-left:.55cqw solid #514336;clip-path:polygon(0 0,100% 0,0 100%);transform:skewX(-20deg)}
+.hm i{width:1.8cqw;height:1.8cqw;border-radius:50%;background:#514336;opacity:0}
+/* 1996 */
+.grain{position:absolute;inset:-10%;pointer-events:none;opacity:.2;mix-blend-mode:multiply;animation:grain .5s steps(3) infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 1.2 -.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
+.tvpic{position:absolute;left:41%;top:64.8%;width:20.7%;height:15.7%;border-radius:1.2cqw;background:url(art/p7.webp) 68.97% 9.8%/363.6% 515.5% no-repeat;opacity:0}
+.tvs{position:absolute;left:41%;top:64.8%;width:20.7%;height:15.7%;border-radius:1.2cqw;image-rendering:pixelated}
+.now{position:absolute;box-sizing:border-box;left:58%;top:4.5%;width:38.5%;padding:1.6cqw 2.2cqw 1.9cqw;border-radius:3cqw;background:rgba(255,248,230,.95);border:.5cqw solid #3b2a1e;font-weight:700;font-size:5cqw;line-height:1.02;color:#3b2a1e;text-align:center;transform-origin:0% 80%;opacity:0}
+.now::after{content:"";position:absolute;left:-4.4cqw;top:58%;width:5cqw;height:3.2cqw;background:rgba(255,248,230,.95);border-bottom:.5cqw solid #3b2a1e;clip-path:polygon(100% 0,0 100%,100% 70%);}
+.rep{position:absolute;right:3%;top:57.4%;padding:1cqw 2cqw 1.2cqw;border-radius:2.4cqw;background:#fff8e6;border:.45cqw solid #3b2a1e;font-weight:700;font-size:4.2cqw;line-height:1;color:#3b2a1e;white-space:nowrap;transform-origin:50% 100%;opacity:0}
+.tz{position:absolute;left:0;right:0;top:0;height:56%;z-index:6!important;touch-action:none;cursor:ew-resize}
+.medal{position:absolute;width:9%;aspect-ratio:1;margin:-4.5% 0 0 -4.5%;opacity:0}
+.medal svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(.3cqw .6cqw .4cqw rgba(40,20,0,.45))}
+.mtag{position:absolute;padding:.2em .45em;background:#fff6dc;color:#4a3426;font-weight:700;font-size:2.6cqw;line-height:1;white-space:nowrap;box-shadow:.2cqw .4cqw .6cqw rgba(40,20,0,.35);opacity:0}
+/* same hands */
+.yt{position:absolute;top:2.2%;padding:.15em .5em .2em;border-radius:.4em;background:rgba(255,245,226,.92);color:var(--teal);font-weight:700;font-size:3.8cqw;line-height:1;opacity:0}
+.half{position:absolute;inset:0;overflow:hidden;z-index:1!important}
+.half img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.half.hy{clip-path:polygon(0 0,40% 0,62% 100%,0 100%)}
+.half.hy img{transform:scale(1.25);transform-origin:0 50%}
+.half.ho{clip-path:polygon(40% 0,100% 0,100% 100%,62% 100%)}
+.half.ho img{transform:scale(1.25);transform-origin:100% 50%}
+.dseam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dseam line{stroke:#fff5e2;stroke-width:calc(10*var(--u));stroke-linecap:round;filter:drop-shadow(0 0 1.2cqw rgba(255,230,160,.95))}
+.hg{position:absolute;width:20%;aspect-ratio:1;margin:-10% 0 0 -10%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,190,.75),rgba(255,240,190,0) 65%);mix-blend-mode:screen;opacity:0}
+/* 2025: the picture is 4:5 here, with its own teal band */
+.fr.tall{aspect-ratio:4/5}
+.bandq{position:absolute;left:6.6%;top:94.6%;font-weight:700;font-size:6cqw;line-height:1;color:#fff5e2;white-space:nowrap;padding-right:.2em;transform:translateY(-50%)}
+.kroute{position:absolute;left:78.6%;top:41.2%;width:17%;height:28%;overflow:visible}
+.kroute path{fill:none;stroke:#8ff7ff;stroke-width:calc(5*var(--u));stroke-linecap:round;filter:drop-shadow(0 0 .8cqw #3ff0ff)}
+/* the last page: the phone updates itself */
+.pu{position:absolute;left:63.6%;top:54.6%;width:22.4%;height:22.6%;transform:rotate(1.5deg);display:grid;place-items:center;pointer-events:none}
+.pu .gl{position:absolute;inset:0;border-radius:1.4cqw;background:radial-gradient(ellipse at 50% 40%,rgba(160,220,255,.55),rgba(60,90,140,.35) 70%);opacity:0}
+.pu .card{position:relative;width:88%;padding:1.2cqw 1.4cqw;border-radius:1.2cqw;background:rgba(250,250,252,.93);font:400 1.9cqw/1.25 -apple-system,"Segoe UI",Roboto,sans-serif;color:#222;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.3);opacity:0}
+.pu .card b{display:block;font-size:2.1cqw}
+.pu .card i{display:block;height:.7cqw;margin-top:1cqw;border-radius:1cqw;background:#ddd;overflow:hidden;position:relative}
+.pu .card i u{position:absolute;left:0;top:0;bottom:0;width:0;background:#7a45c4}
+.motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#start .cv{height:80.5%}
+#start .cvt{bottom:0;height:19.5%;display:grid;place-items:center;background:#fdf3e1;color:#1d5752;font-size:calc(100*var(--u));line-height:1}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="bars" id="bars"></div>
+<button id="snd" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div class="navz" id="nzL" aria-hidden="true">‹</div><div class="navz" id="nzR" aria-hidden="true">›</div>
+<div id="coach" aria-hidden="true"><div class="l">‹<br>back</div><div class="r"><svg viewBox="0 0 24 24"></svg>Tap anywhere<br>to turn the page</div></div>
+<div id="book">
+
+<!-- 1 · the fifth time -->
+<section class="sc" data-id="sofa" data-push="76 70">
+  <div class="tag">Class 5 · 2019</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p2.webp" alt="On a sofa, Mira shows her Nanu the steps on a phone while he copies them into a small diary"><i class="sun"></i>
+      <svg class="mark pencil" id="tally" style="left:40%;top:14%;width:10%;height:8%" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <i class="rip" style="left:46.5%;top:58.5%"></i>
+    </div>
+    <div class="txt"><p class="ln b w" style="--s:60">Fifth time this month.</p><p class="ln w" style="--s:60">Nanu copies every step into his diary,</p><p class="ln w" style="--s:60">like a schoolboy before an exam.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 2 · the diary -->
+<section class="sc" data-id="diary" data-cont>
+  <div class="tag">Class 5 · 2019</div>
+  <div class="body">
+    <div class="fr" id="diaryFr"><img class="art" src="art/p3.webp" alt="An open diary on a desk, a pen beside it and an old hand resting on the page">
+      <span class="step" id="st1" style="left:20.2%;top:35.2%">1. Open app.</span>
+      <span class="step" id="st2" style="left:21.4%;top:47.4%">2. Press “Where to?”</span>
+      <span class="step" id="st3" data-tgt style="left:19.8%;top:60.2%">3. Press the purple button.</span>
+      <div class="nib" id="nib"><svg viewBox="0 0 40 40"><g transform="rotate(38 4 36)"><path d="M4 36 L1 28 L7 28 Z" fill="#c9c9c9"/><rect x="0.6" y="-6" width="6.8" height="34" rx="1.6" fill="#2b4c9b"/><rect x="0.6" y="-6" width="6.8" height="6" fill="#d7d7d7"/><rect x="5.6" y="-2" width="1.4" height="14" fill="#bfc4cc"/></g></svg></div>
+      <svg class="mark ink" id="under" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <div class="uz" id="uz" data-nogo></div>
+      <div class="ptr drag" style="--x:52%;--y:62%"></div>
+    </div>
+    <div class="txt"><p class="ln w" id="und" style="--s:62">He underlines the purple button twice.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i><span class="cue"></span></span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 2b · the diary and the app, side by side -->
+<section class="sc" data-id="match" data-cont>
+  <div class="tag">Class 5 · 2019</div>
+  <div class="body">
+    <div class="fr" id="matchFr"><img class="art mbg" src="art/p3.webp" alt="Nanu's diary on the left, the ride app on a phone on the right">
+      <div class="dpage" id="dpage"><span class="pin">Nanu’s diary</span>
+        <span class="step ms" id="ms1" style="top:25%">1. Open app.<svg class="tk" viewBox="0 0 10 10"><path d="M1 5.5 L4 8.5 L9 1.5"/></svg></span>
+        <span class="step ms" id="ms2" style="top:45%">2. Press “Where to?”<svg class="tk" viewBox="0 0 10 10"><path d="M1 5.5 L4 8.5 L9 1.5"/></svg></span>
+        <span class="step ms" id="ms3" style="top:65%">3. Press the purple button.<svg class="tk" viewBox="0 0 10 10"><path d="M1 5.5 L4 8.5 L9 1.5"/></svg></span>
+      </div>
+      <div class="ph mph" id="mph"><i class="nb"></i>
+        <div class="home" id="mhome"><div class="clk">9:41</div>
+          <div class="apps"><i class="ride" id="mride"><svg viewBox="0 0 24 24"><path d="M5 15 L6.6 9.6 Q7 8.5 8.2 8.5 H15.8 Q17 8.5 17.4 9.6 L19 15 V18 H5 Z" fill="#fff"/><circle cx="8.2" cy="18" r="1.8" fill="#fff" stroke="#7a45c4" stroke-width="1"/><circle cx="15.8" cy="18" r="1.8" fill="#fff" stroke="#7a45c4" stroke-width="1"/><path d="M8 11.8 H16" stroke="#7a45c4" stroke-width="1.2"/></svg></i><i style="background:#e9a03b"></i><i style="background:#3f7fd0"></i><i style="background:#4caf6a"></i><i style="background:#d9534f"></i><i style="background:#8a8f99"></i></div>
+          <span class="albl">Rides</span></div>
+        <div class="appv" id="mapp"><div class="tt">Book a ride</div>
+          <svg class="map" viewBox="0 0 100 60" preserveAspectRatio="none"><rect width="100" height="60" fill="#ebe7df"/><path d="M0 30 L22 22 L45 38 L48 60 L0 60Z" fill="#d6e4c4"/><path d="M50 0 C56 20 52 34 70 60" fill="none" stroke="#b5cbe0" stroke-width="5"/><g stroke="#fff" stroke-width="3.2" fill="none"><path d="M0 18 L30 12 L100 30"/><path d="M0 44 L45 36 L100 50"/><path d="M22 0 L30 12 L45 36 L40 60"/></g><circle cx="78" cy="24" r="3.6" fill="#7a45c4" stroke="#fff" stroke-width="1"/><circle cx="25" cy="46" r="3" fill="#3f7fd0" stroke="#fff" stroke-width="1"/></svg>
+          <div class="fld" id="mfld"><span id="mtyp">Where to?</span></div><button class="go" id="mgo" tabindex="-1">Continue</button>
+          <div class="toast" id="mtoast">✓ Ride booked</div></div>
+      </div>
+      <svg class="mlinks" id="mlinks"></svg>
+      <i class="mring" id="mring"></i>
+      <div class="tz mz" id="mz" data-nogo></div>
+      <div class="ptr" id="mptr" style="--x:30%;--y:34%"></div>
+    </div>
+    <div class="txt"><p class="ln w" style="--s:60">Every line in the diary</p><p class="ln w" style="--s:60">matched a button on the screen.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i><span class="cue"></span></span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 3 · the update -->
+<section class="sc" data-id="gate">
+  <div class="tag">Class 5 · 2019</div>
+  <div class="body">
+    <div class="fr gate" id="gateFr"><img class="art" src="art/p4.webp" alt="At the gate, Nanu frowns at his phone and then at his diary">
+      <svg class="mark white" id="gq" style="left:79%;top:4%;width:6%;height:13%" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <div class="pnl" aria-hidden="true"><div class="lav"></div><svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="54" y1="0" x2="45" y2="100" stroke="#fffaf0" stroke-width=".9"/></svg></div>
+      <span class="lbl w" id="lb1" style="left:11.5%">Before the update</span>
+      <span class="lbl af w" id="lb2" style="left:62%">After the update</span>
+      <div class="ph" id="ph1" style="left:8.5%"><i class="nb"></i><div class="tt">Book a ride</div>
+        <svg class="map" viewBox="0 0 100 60" preserveAspectRatio="none"><rect width="100" height="60" fill="#ebe7df"/><path d="M0 30 L22 22 L45 38 L48 60 L0 60Z" fill="#d6e4c4"/><path d="M50 0 C56 20 52 34 70 60" fill="none" stroke="#b5cbe0" stroke-width="5"/><g stroke="#fff" stroke-width="3.2" fill="none"><path d="M0 18 L30 12 L100 30"/><path d="M0 44 L45 36 L100 50"/><path d="M22 0 L30 12 L45 36 L40 60"/></g><circle cx="78" cy="24" r="3.6" fill="#7a45c4" stroke="#fff" stroke-width="1"/><circle cx="25" cy="46" r="3" fill="#3f7fd0" stroke="#fff" stroke-width="1"/></svg>
+        <div class="fld">Where to?</div><button class="go" id="go1" data-tgt>Continue</button><div class="upd"><span>Updating…</span><i><b></b></i></div></div>
+      <div class="ph af" id="ph2" style="left:63.5%"><i class="nb"></i>
+        <svg class="map" viewBox="0 0 100 80" preserveAspectRatio="none"><rect width="100" height="80" fill="#ebe7df"/><path d="M0 40 L30 34 L50 52 L40 80 L0 80Z" fill="#d6e4c4"/><path d="M56 0 C62 26 58 44 84 80" fill="none" stroke="#b5cbe0" stroke-width="5"/><g stroke="#fff" stroke-width="3.2" fill="none"><path d="M0 30 L34 24 L100 40"/><path d="M0 62 L50 52 L100 64"/><path d="M28 0 L34 24 L50 52 L44 80"/></g><path id="route" d="M24 66 L40 46 L62 52 L72 24" fill="none" stroke="#7a45c4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72" cy="24" r="3.6" fill="#7a45c4" stroke="#fff" stroke-width="1"/><circle cx="24" cy="66" r="3" fill="#3f7fd0" stroke="#fff" stroke-width="1"/></svg>
+        <div class="srch">Search a destination</div><div class="crd">Nearby rides<small>Car · Auto · Bike</small><span class="arr">→</span></div></div>
+      <div class="ptr" style="--x:24%;--y:85%"></div>
+    </div>
+    <div class="txt"><p class="ln w" style="--s:62">Doctor’s appointment at 10.</p><p class="ln w" style="--s:62">The app updated overnight.</p><p class="ln b w" style="--s:62">Nothing matches the diary.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i><span class="cue"></span></span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 4 · he almost asked -->
+<section class="sc" data-id="quiet" data-cont data-push="38 47">
+  <div class="tag">Class 5 · 2019</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p5.webp" alt="Nanu slips the phone into his shirt pocket and looks towards the window, where Mira packs her school bag">
+      <div class="hm" id="hm"><i></i><i></i><i></i></div>
+    </div>
+    <div class="txt"><p class="ln w" style="--s:60">He wanted to ask Mira, but…</p><p class="ln w" style="--s:60">he lowered his eyes and stayed quiet.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 5 · March 1996: the roof -->
+<section class="sc" data-id="roof" data-tr="static" data-push="51 72">
+  <div class="tag">March 1996</div>
+  <div class="body">
+    <div class="fr" id="roofFr"><img class="art" src="art/p6.webp" alt="1996, in sepia: a young Nanu turns a TV antenna on the roof; downstairs the family watches a TV full of static">
+      <i class="grain"></i>
+      <div class="tvpic"></div><canvas class="tvs" width="64" height="48"></canvas>
+      <span class="now" id="now">“Can you see Sachin now?”</span><span class="rep" id="rep">“No!”</span>
+      <div class="tz" id="tz" data-nogo></div>
+      <div class="ptr drag" style="--x:38%;--y:22%"></div>
+    </div>
+    <div class="txt"><p class="ln w" style="--s:58">India vs Pakistan,</p><p class="ln w" style="--s:58">World Cup quarter-final.</p><p class="ln w" style="--s:58">Every TV in the colony depends on</p><p class="ln w" style="--s:58">one man on the roof.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i><span class="cue"></span></span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 6 · two Man of the Match -->
+<section class="sc" data-id="cheer" data-cont>
+  <div class="tag">March 1996</div>
+  <div class="body">
+    <div class="fr" id="cheerFr"><img class="art kb" src="art/p7.webp" alt="The picture is back: on TV a batsman hits out, and the family cheers, two children holding up Nanu's arms"><i class="grain"></i>
+      <svg class="mark pencil" id="fist" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <i class="medal" id="m1" style="left:63%;top:19%"><svg viewBox="0 0 40 40"><path d="M12 0 L20 16 L28 0" fill="none" stroke="#b83a2e" stroke-width="7"/><circle cx="20" cy="24" r="13" fill="#e9b93a" stroke="#a87a17" stroke-width="2"/><path d="M20 15 l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff2c2"/></svg></i>
+      <i class="medal" id="m2" style="left:55%;top:63%"><svg viewBox="0 0 40 40"><path d="M12 0 L20 16 L28 0" fill="none" stroke="#b83a2e" stroke-width="7"/><circle cx="20" cy="24" r="13" fill="#e9b93a" stroke="#a87a17" stroke-width="2"/><path d="M20 15 l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff2c2"/></svg></i>
+      <span class="mtag" id="t1" style="left:56%;top:28.5%;transform:rotate(-4deg)">Man of the Match</span>
+      <span class="mtag" id="t2" style="left:48%;top:73%;transform:rotate(3deg)">Man of the Match</span>
+    </div>
+    <div class="txt"><p class="ln w" style="--s:60">That day, Sachin wasn’t the only</p><p class="ln w" style="--s:60">Man of the Match.</p><p class="ln b w" style="--s:62">Our Nanu was too.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 7 · same hands -->
+<section class="sc" data-id="split" data-cont data-tr="seam">
+  <div class="tag">1996 · 2019</div>
+  <div class="body">
+    <div class="fr" id="splitFr"><img class="art" src="art/p8.webp" alt="" style="opacity:0">
+      <div class="half hy" id="hy"><img src="art/p8.webp" alt="1996: young Nanu holding the antenna pole, smiling up at the sky"></div>
+      <div class="half ho" id="ho"><img src="art/p8.webp" alt="2019: old Nanu at the gate, puzzling over a map on his phone"></div>
+      <svg class="dseam" id="dseam" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="40" y1="0" x2="62" y2="100" vector-effect="non-scaling-stroke"/></svg>
+      <span class="yt" style="left:4%">1996</span><span class="yt" style="left:82%">2019</span>
+      <i class="hg" style="left:51%;top:79%"></i><i class="hg" style="left:69%;top:60%"></i>
+      <svg class="mark white" id="link" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="txt"><p class="ln b w" style="--s:70">Same hands. Different world.</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 8 · 2025 -->
+<section class="sc" data-id="y2025">
+  <div class="tag">2025</div>
+  <div class="body">
+    <div class="fr tall"><img class="art kb" src="art/p9.webp" alt="2025: at a bright bus stop, a mother points at a touch-screen route map while her daughter frowns at it">
+      <svg class="kroute" id="kroute" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <i class="rip" style="left:81.9%;top:57.4%;border-color:rgba(160,250,255,.95)"></i>
+      <span class="bandq w" id="bq">“Mom… one more time?”</span>
+    </div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 9 · the steps changed -->
+<section class="sc" data-id="last">
+  <div class="tag">Class 5 · 2019</div>
+  <div class="body">
+    <div class="fr"><img class="art kb" src="art/p10.webp" alt="A diary with a pen on it and a phone, side by side on a wooden table in afternoon light"><i class="sun s2"></i><canvas class="motes"></canvas>
+      <div class="pu" id="pu"><i class="gl"></i><div class="card"><b>Update installed</b><i><u></u></i></div></div>
+    </div>
+    <div class="txt"><p class="ln w" style="--s:60">Nanu memorised the steps.</p><p class="ln w" style="--s:60">Then the steps changed.</p><p class="ln b r w" style="--s:66">Can we teach her something</p><p class="ln b r w" style="--s:66">that no update can make obsolete?</p></div>
+  </div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+<!-- 10 · end -->
+<section class="sc end" data-id="end">
+  <h2>One more time?</h2>
+  <p>Can we teach her something that no update can make obsolete?</p>
+  <div class="row"><button class="chip" id="again">Watch again</button><button class="chip ink" id="copy">Copy link</button></div>
+  <small>Class 5 · 2019</small>
+  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
+</section>
+
+</div>
+<button id="start" aria-label="Begin the story"><div class="stage" aria-hidden="true"><div class="cam"><div class="tbl"></div><div class="cray c1"></div><div class="cray c2"></div><div class="shd"></div><div class="bk"><div class="e bkc"></div><div class="e sp"></div><div class="e er"></div><div class="e eb"></div><div class="e et"></div><div class="pg"></div><div class="cvz"><div class="cvr"><div class="fc"><img class="cv" src="art/p1.webp" onload="this.closest('#start').classList.add('in')" alt="One more time? An old hand reaches for a phone showing a ride app"><div class="cvt"><span>One more time?</span></div></div><div class="bkf"></div></div></div></div></div></div><div class="ct"><h1>One More Time?</h1><p id="ld">Opening… 0%</p><div class="go">Tap to begin</div><p class="sm">Sound on · tap to turn the page</p></div></button><script>(function(){var a=document.getElementById('app'),W=innerWidth,H=innerHeight,w=W<=H*.62?W:Math.round(H*.5625);if(a){a.style.width=w+'px';a.style.height=H+'px'}document.documentElement.style.setProperty('--u',w/1080+'px');setTimeout(function(){var s=document.getElementById('start');s&&s.classList.add('in')},1500)})()</script>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="crayonS" filterUnits="userSpaceOnUse" x="-50%" y="-50%" width="200%" height="200%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="2" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="3.5" seed="7" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.8" result="ga"/>
+    <feComposite in="d" in2="ga" operator="in"/>
+  </filter>
+</svg>
+
+<script src="../_lib/gsap.min.js"></script>
+<script src="../_lib/sfx.js"></script>
+<script src="../_lib/core.js"></script>
+<script src="story.js"></script>
+<script src="../_lib/gl.js"></script>
+</body>
+</html>
