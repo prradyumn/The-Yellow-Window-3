@@ -331,8 +331,8 @@ button:focus-visible{outline:3px solid #ffcf3a;outline-offset:2px}
 <section class="sc" data-id="homes">
   <div class="tag">Class 3 · today</div>
   <div class="body">
-    <div class="gv" id="gv2"><div class="tilt"><div class="board"></div></div><div class="ptr" style="--x:50%;--y:50%"></div></div>
-    <div class="txt" style="--mh:236"><p class="ln b w" id="h1" style="--s:68">Same class. New task:</p><div class="bub r" id="h2b" data-who="Ma’am"><p class="ln w" id="h2" style="--s:62">Draw the house you live in.</p></div><p class="ln w" id="h3" style="--s:62"></p></div>
+    <div class="gv" id="gv2"><div class="sky" id="sky2" aria-hidden="true"><i class="nt"></i><i class="sts"></i><i class="moon"></i></div><div class="tilt"><div class="board"></div></div><div class="ptr" style="--x:50%;--y:50%"></div></div>
+    <div class="txt" style="--mh:236"><p class="ln b w" id="h1" style="--s:68">Same class. New task:</p><div class="bub r" id="h2b" data-who="Ma’am"><p class="ln w" id="h2" style="--s:62">Draw the house you live in.</p></div><p class="ln w" id="h3" style="--s:62;text-wrap:balance"></p></div>
   </div>
   <div class="act"><span class="hint"><i></i><span class="cue" id="hcue"></span></span></div>
   <div class="curl"></div><div class="shade"></div><div class="cast"></div>
@@ -342,7 +342,7 @@ button:focus-visible{outline:3px solid #ffcf3a;outline-offset:2px}
 <section class="sc end" data-id="end">
   <h2>The Yellow Window<span aria-hidden="true"></span></h2>
   <p>Next time a drawing looks wrong, look out of the window first.</p>
-  <div class="row"><button class="chip" id="again">Watch again</button><button class="chip ink" id="copy">Copy link</button></div>
+  <div class="row"><button class="chip" id="again">Watch again</button></div>
   <small>Class 3 · 2017</small>
   <div class="curl"></div><div class="shade"></div><div class="cast"></div>
 </section>
@@ -383,6 +383,14 @@ button:focus-visible{outline:3px solid #ffcf3a;outline-offset:2px}
 .gv::before{content:"";position:absolute;inset:0;z-index:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .1 0 0 0 0 .03 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(40,12,0,.55))}
 .gv::after{content:"";position:absolute;inset:0;border:calc(14*var(--u)) solid #7b4f2c;box-shadow:inset 0 0 calc(30*var(--u)) rgba(0,0,0,.5);pointer-events:none;z-index:9}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;z-index:1}
+/* the sky over the paper city: dusk, then night with stars (only seen once the homes stand up) */
+.gv .sky{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:linear-gradient(180deg,#c9774f 0%,#e8a36e 24%,#f6d3a0 50%,#f6e2bd 70%)}
+.gv .sky .nt{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#070c24 0%,#121d46 26%,#2a3a6e 50%,#45507f 70%)}
+.gv .sky .sts{position:absolute;inset:0;opacity:0}
+.gv .sky .sts b{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:#fff8e2;box-shadow:0 0 calc(var(--s)*1.6) rgba(255,244,200,.9);animation:twk var(--t) ease-in-out var(--d) infinite}
+.gv .sky .moon{position:absolute;left:80%;top:9%;width:7%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fffbea,#f3e6b8 60%,#d9c78e);box-shadow:0 0 calc(40*var(--u)) rgba(255,240,190,.55);opacity:0}
+@keyframes twk{0%,100%{opacity:.3}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.gv .sky .sts b{animation:none}}
 .board{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:min-content;gap:calc(16*var(--u));padding:calc(28*var(--u)) calc(26*var(--u));align-content:center;transform-origin:0 0;will-change:transform}
 .card{position:relative;aspect-ratio:1;background:#fffaf0;transform:rotate(var(--r));box-shadow:0 calc(5*var(--u)) calc(9*var(--u)) rgba(30,10,0,.5)}
 .card canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -438,7 +446,7 @@ button:focus-visible{outline:3px solid #ffcf3a;outline-offset:2px}
 .sc.end{justify-content:center;align-items:center;text-align:center;gap:calc(30*var(--u))}
 .end h2{margin:0;font-size:calc(124*var(--u));line-height:1;font-weight:700}
 .end h2 span{display:inline-block;width:.55em;height:.55em;margin-left:.12em;vertical-align:.02em;border:calc(6*var(--u)) solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/calc(6*var(--u)) 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% calc(6*var(--u)) no-repeat,#ffd23f;box-shadow:0 0 calc(60*var(--u)) rgba(255,200,40,.8)}
-.end p{margin:0;font-size:calc(52*var(--u));max-width:calc(820*var(--u))}
+.end p{margin:0;text-wrap:balance;font-size:calc(52*var(--u));max-width:calc(820*var(--u))}
 .end .row{display:flex;gap:calc(30*var(--u));margin-top:calc(50*var(--u));flex-wrap:wrap;justify-content:center}
 .end small{position:absolute;bottom:calc(60*var(--u) + env(safe-area-inset-bottom));font-size:calc(38*var(--u));opacity:.55}
 </style>

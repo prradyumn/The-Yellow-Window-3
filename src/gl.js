@@ -154,7 +154,7 @@ const PINS=['#d83a3a','#2f6fd6','#f2b632','#3aa35b'];
 GL.city=(gv,cards,mi,{onLight,onDone}={})=>{
   if(!GL.ok)return null;idle();const tok=gen,U=100,Wp=gv.clientWidth,Hp=gv.clientHeight,gw=Wp/U,gh=Hp/U,gr=gv.getBoundingClientRect();
   const s=new Scene(),dusk=new Color('#e8cfa6'),sky=new Color(),night=new Color('#16203f'),cork=new Color('#ffffff'),moon=new Color('#56618a');
-  s.background=dusk.clone();
+  s.background=null;   // the sky is painted behind the canvas by the page (app.js, #sky2)
   const cam=new PerspectiveCamera(30,Wp/Hp,.02,120),dist=(gh/2)/Math.tan(15*Math.PI/180);
   const world=new Group();s.add(world);const tint=[];
   const desk=new Mesh(new PlaneGeometry(80,gh+10.4),new MeshBasicMaterial({color:'#6b3f22'}));desk.position.set(0,-4.9,-.03);world.add(desk);tint.push(desk.material);
@@ -180,7 +180,7 @@ GL.city=(gv,cards,mi,{onLight,onDone}={})=>{
   mode={kind:'city',render:true,resize,frame(tm){
       world.rotation.x=-st.fold*Math.PI/2;
       const k=st.cam;pos.lerpVectors(c0,c1,k);look.lerpVectors(l0,l1,k);pos.x+=cur.x*.45*k;pos.y+=-cur.y*.2*k;cam.position.copy(pos);cam.lookAt(look);
-      sky.copy(dusk).lerp(night,st.night);s.background.copy(sky);const tc=cork.clone().lerp(moon,st.night*.92);for(const m of tint){if(!m.userData.base)m.userData.base=m.color.clone();m.color.copy(m.userData.base).multiply(tc)}
+      sky.copy(dusk).lerp(night,st.night);const tc=cork.clone().lerp(moon,st.night*.92);for(const m of tint){if(!m.userData.base)m.userData.base=m.color.clone();m.color.copy(m.userData.base).multiply(tc)}
       for(const q of items){q.pv.rotation.x=q.stand*Math.PI/2;q.sh.scale.set(1,1-.72*q.stand,1);q.sh.position.y=q.cy-.05-(q.cw/2-.05)*q.stand;
         if(q.g){q.g.material.opacity=q.lit*(.85+.15*Math.sin(tm/420+q.i));q.g.scale.setScalar(.6+.4*q.lit+(q.i===mi?.35*q.lit:0))}}
       R.render(s,cam)},
